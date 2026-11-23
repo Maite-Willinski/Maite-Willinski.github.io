@@ -45,11 +45,11 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<a href="proyectos/servidores-web-aws"><img src="proyectos/servidores-web-aws/img/portada.png" alt="Servidores web en AWS" width="100%"/></a>
+<a href="proyectos/servidores-web-aws"><img src="proyectos/servidores-web-aws/img/portada.png" alt="Servidores y VPC en AWS" width="100%"/></a>
 
-<h3><a href="proyectos/servidores-web-aws">❀ Servidores web en AWS</a></h3>
-<p>Ubuntu con nginx y Windows Server con IIS en EC2, con acceso por SSH y RDP.</p>
-<p><sub>AWS EC2 ⋆ SSH ⋆ nginx ⋆ IIS</sub></p>
+<h3><a href="proyectos/servidores-web-aws">❀ Servidores y VPC en AWS</a></h3>
+<p>nginx e IIS en EC2, y una VPC con subred privada a la que se entra por un bastión.</p>
+<p><sub>AWS EC2 ⋆ VPC ⋆ SSH ⋆ nginx ⋆ IIS</sub></p>
 </td>
 <td width="50%" valign="top" align="center">
 <a href="proyectos/diagnostico-hardware"><img src="proyectos/diagnostico-hardware/img/portada.png" alt="Diagnóstico de hardware" width="100%"/></a>
@@ -57,6 +57,15 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 <h3><a href="proyectos/diagnostico-hardware">❀ Diagnóstico de hardware</a></h3>
 <p>UEFI, salud del SSD con S.M.A.R.T., test de RAM y averías de arranque.</p>
 <p><sub>CrystalDiskInfo ⋆ MemTest64</sub></p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="proyectos/redes-windows-ubuntu"><img src="proyectos/redes-windows-ubuntu/img/portada.png" alt="Red en Windows y Ubuntu" width="50%"/></a>
+
+<h3><a href="proyectos/redes-windows-ubuntu">❀ Red en Windows y Ubuntu</a></h3>
+<p>IP estática con PowerShell y netplan, firewall para el ping, puertos desde la terminal y el archivo hosts.</p>
+<p><sub>PowerShell ⋆ netplan ⋆ Firewall ⋆ DNS</sub></p>
 </td>
 </tr>
 </table>
