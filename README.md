@@ -60,12 +60,19 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top" align="center">
-<a href="proyectos/redes-windows-ubuntu"><img src="proyectos/redes-windows-ubuntu/img/portada.png" alt="Red en Windows y Ubuntu" width="50%"/></a>
+<td width="50%" valign="top" align="center">
+<a href="proyectos/redes-windows-ubuntu"><img src="proyectos/redes-windows-ubuntu/img/portada.png" alt="Red en Windows y Ubuntu" width="100%"/></a>
 
 <h3><a href="proyectos/redes-windows-ubuntu">❀ Red en Windows y Ubuntu</a></h3>
 <p>IP estática con PowerShell y netplan, firewall para el ping, puertos desde la terminal y el archivo hosts.</p>
 <p><sub>PowerShell ⋆ netplan ⋆ Firewall ⋆ DNS</sub></p>
+</td>
+<td width="50%" valign="top" align="center">
+<a href="proyectos/conmutacion-stp"><img src="proyectos/conmutacion-stp/img/portada.png" alt="Switches y Spanning Tree" width="100%"/></a>
+
+<h3><a href="proyectos/conmutacion-stp">❀ Switches y Spanning Tree</a></h3>
+<p>Dominios de colisión y difusión, VLSM, switch Cisco por consola, PortFast y STP en un anillo.</p>
+<p><sub>Cisco IOS ⋆ STP ⋆ VLSM ⋆ Packet Tracer</sub></p>
 </td>
 </tr>
 </table>
