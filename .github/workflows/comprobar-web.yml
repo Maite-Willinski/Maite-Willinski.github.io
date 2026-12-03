@@ -38,6 +38,7 @@ jobs:
             --no-progress
             --scheme https
             --scheme http
+            --root-dir ${{ github.workspace }}
             --exclude linkedin.com
             --exclude fonts.googleapis.com
             --exclude fonts.gstatic.com
