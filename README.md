@@ -15,7 +15,7 @@
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 
 > [!TIP]
-> **Busco prácticas duales ♡** · unas 300 horas a partir de **febrero/marzo de 2027** en administración de sistemas, redes o soporte técnico.
+> **Busco prácticas duales ♡** · unas 160 horas a partir de **febrero/marzo de 2027** en administración de sistemas, redes o soporte técnico.
 
 ## ❀ Sobre este rincón
 

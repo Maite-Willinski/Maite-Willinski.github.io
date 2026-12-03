@@ -217,7 +217,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
         ],
         'cat disponibilidad.txt': () => [
             'estado:   <span class="blanco">● disponible</span>',
-            'busco:    prácticas duales (~300 h)',
+            'busco:    prácticas duales (160 h)',
             'desde:    febrero/marzo de 2027',
             'áreas:    sistemas · redes · soporte técnico'
         ],
