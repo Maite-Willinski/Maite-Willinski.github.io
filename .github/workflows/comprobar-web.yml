@@ -36,6 +36,8 @@ jobs:
           # LinkedIn bloquea a los robots, y los enlaces a GitHub de este mismo repo se comprueban aparte
           args: >-
             --no-progress
+            --scheme https
+            --scheme http
             --exclude linkedin.com
             --exclude fonts.googleapis.com
             --exclude fonts.gstatic.com
