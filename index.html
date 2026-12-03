@@ -34,7 +34,7 @@
             <nav aria-label="Navegación principal">
                 <ul class="menu" id="menu">
                     <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#aprendizaje">Aprendizaje</a></li>
                     <li><a href="#habilidades">Habilidades</a></li>
                     <li><a href="#trayectoria">Trayectoria</a></li>
                     <li><a class="menu__cta" href="#contacto">Contacto</a></li>
@@ -64,8 +64,8 @@
                         con capturas reales y los problemas que me encontré por el camino.
                     </p>
                     <div class="botones revelar">
-                        <a class="boton" href="#proyectos">
-                            Ver proyectos
+                        <a class="boton" href="#aprendizaje">
+                            Lo que sé hacer
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                         </a>
                         <a class="boton boton--cristal" id="boton-cv" href="assets/CV_Maite_Willinski.pdf" download>
@@ -89,7 +89,7 @@
 
             <ul class="cifras contenedor" aria-label="En cifras">
                 <li class="revelar"><strong data-contar="400">400</strong><span>horas de prácticas en soporte informático</span></li>
-                <li class="revelar"><strong data-contar="6">6</strong><span>prácticas documentadas paso a paso</span></li>
+                <li class="revelar"><strong data-contar="7">7</strong><span>cosas aprendidas este curso, y subiendo</span></li>
                 <li class="revelar"><strong>2</strong><span>ciclos de FP: SMR y ASIR</span></li>
                 <li class="revelar"><strong>~300 h</strong><span>de prácticas duales que busco</span></li>
             </ul>
@@ -146,122 +146,121 @@
             </div>
         </section>
 
-        <!-- ===== PROYECTOS ===== -->
-        <section class="seccion seccion--niebla" id="proyectos">
+        <!-- ===== APRENDIZAJE ===== -->
+        <section class="seccion seccion--niebla" id="aprendizaje">
             <div class="contenedor">
                 <header class="cabeza revelar">
-                    <p class="cabeza__num mono">02 · ls ~/proyectos</p>
-                    <h2 class="cabeza__titulo">Proyectos <em>documentados</em></h2>
-                    <p class="cabeza__texto">Prácticas de clase con capturas reales, problemas y soluciones. Cada una tiene su README en GitHub.</p>
+                    <p class="cabeza__num mono">02 · tail -f aprendizaje.log</p>
+                    <h2 class="cabeza__titulo">Lo que voy <em>aprendiendo</em></h2>
+                    <p class="cabeza__texto">Cada vez que aprendo algo nuevo en clase, lo añado aquí. Las prácticas completas, con capturas y paso a paso, están en GitHub.</p>
                 </header>
 
-                <div class="filtros revelar" role="group" aria-label="Filtrar proyectos">
-                    <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                <div class="filtros revelar" role="group" aria-label="Filtrar por área">
+                    <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todo</button>
                     <button class="filtro" data-filtro="redes" aria-pressed="false">Redes</button>
                     <button class="filtro" data-filtro="sistemas" aria-pressed="false">Sistemas</button>
                     <button class="filtro" data-filtro="cloud" aria-pressed="false">Cloud</button>
                     <button class="filtro" data-filtro="hardware" aria-pressed="false">Hardware</button>
                 </div>
 
-                <div class="proyectos" id="lista-proyectos">
+                <!--
+                    PARA AÑADIR ALGO NUEVO: copia este bloque al principio de la lista (lo más reciente arriba).
+                    data-cat puede ser: redes, sistemas, cloud o hardware (o varias separadas por espacio).
+                    <li class="log__item revelar" data-cat="redes">
+                        <p class="log__fecha mono">dic 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Redes</span></p>
+                            <h3>Qué he aprendido</h3>
+                            <p>Una o dos líneas explicándolo.</p>
+                            <ul class="pildoras"><li>Herramienta</li><li>Concepto</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/CARPETA" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
+                -->
+                <ol class="log" id="lista-aprendizaje">
+                    <li class="log__item revelar" data-cat="redes">
+                        <p class="log__fecha mono">nov 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Redes</span></p>
+                            <h3>Switches Cisco y Spanning Tree</h3>
+                            <p>Configurar un switch Cisco por consola, PortFast, cómo STP elige el root y bloquea un puerto, VLSM y dominios de colisión y difusión.</p>
+                            <ul class="pildoras"><li>Cisco IOS</li><li>STP</li><li>PortFast</li><li>VLSM</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="redes">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>conmutacion-stp</span></div>
-                                <img src="proyectos/conmutacion-stp/img/portada.png" alt="Dominios de colisión y difusión en Packet Tracer" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Redes</span> Planificación y Administración de Redes</p>
-                                <h3>Switches Cisco y Spanning Tree</h3>
-                                <p>Dominios de colisión y difusión, VLSM, un switch Cisco configurado por consola, PortFast y STP rompiendo el bucle de un anillo.</p>
-                                <ul class="pildoras"><li>Cisco IOS</li><li>STP</li><li>VLSM</li><li>Packet Tracer</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="cloud">
+                        <p class="log__fecha mono">nov 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Cloud</span></p>
+                            <h3>VPC con red privada y bastión en AWS</h3>
+                            <p>Separar una red en subred pública y privada, y entrar en la privada por SSH a través de un servidor bastión.</p>
+                            <ul class="pildoras"><li>AWS VPC</li><li>Subredes</li><li>SSH</li><li>icacls</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="redes">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>redes-wireshark</span></div>
-                                <img src="proyectos/redes-wireshark/img/portada.png" alt="Captura de una petición HTTP en Wireshark" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Redes</span> Planificación y Administración de Redes</p>
-                                <h3>Direccionamiento IP y Wireshark</h3>
-                                <p>Subnetting y cuellos de botella en una topología, y análisis capa a capa de capturas reales de ARP, DNS y HTTP.</p>
-                                <ul class="pildoras"><li>Wireshark</li><li>Subnetting</li><li>ARP</li><li>DNS</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="sistemas redes">
+                        <p class="log__fecha mono">nov 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Sistemas</span></p>
+                            <h3>Red en Windows y Ubuntu desde la terminal</h3>
+                            <p>IP estática con PowerShell y netplan, regla de firewall para ICMP, puertos con ss y netstat, y resolución con el archivo hosts.</p>
+                            <ul class="pildoras"><li>PowerShell</li><li>netplan</li><li>Firewall</li><li>DNS</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="sistemas">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>arranque-dual-grub</span></div>
-                                <img src="proyectos/arranque-dual-grub/img/portada.png" alt="Terminal recuperando GRUB con chroot" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Sistemas</span> Implantación de Sistemas Operativos</p>
-                                <h3>Arranque dual y recuperación de GRUB</h3>
-                                <p>Windows 11 y Ubuntu con UEFI y Secure Boot. Borré la partición EFI a propósito y recuperé los dos sistemas desde la terminal.</p>
-                                <ul class="pildoras"><li>VirtualBox</li><li>UEFI</li><li>GRUB</li><li>chroot</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="cloud">
+                        <p class="log__fecha mono">oct 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Cloud</span></p>
+                            <h3>Servidores web en AWS EC2</h3>
+                            <p>Lanzar instancias de Ubuntu y Windows Server, conectarme por SSH con clave y por RDP, y publicar webs con nginx e IIS.</p>
+                            <ul class="pildoras"><li>AWS EC2</li><li>nginx</li><li>IIS</li><li>RDP</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="sistemas redes">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>redes-windows-ubuntu</span></div>
-                                <img src="proyectos/redes-windows-ubuntu/img/portada.png" alt="Archivo de netplan con IP estática" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Sistemas</span> Implantación de Sistemas Operativos</p>
-                                <h3>Red en Windows y Ubuntu</h3>
-                                <p>IP estática con PowerShell y netplan, regla de firewall para el ping, puertos desde la terminal y resolución con el archivo hosts.</p>
-                                <ul class="pildoras"><li>PowerShell</li><li>netplan</li><li>Firewall</li><li>DNS</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="sistemas">
+                        <p class="log__fecha mono">oct 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Sistemas</span></p>
+                            <h3>Arranque dual y recuperación de GRUB</h3>
+                            <p>Instalar Windows 11 y Ubuntu con UEFI y Secure Boot, y recuperar el arranque con chroot, grub-install y bcdboot.</p>
+                            <ul class="pildoras"><li>UEFI</li><li>GRUB</li><li>chroot</li><li>VirtualBox</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="cloud">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>servidores-web-aws</span></div>
-                                <img src="proyectos/servidores-web-aws/img/portada.png" alt="Conexión SSH a una instancia de AWS" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Cloud</span> Implantación de Sistemas Operativos</p>
-                                <h3>Servidores y VPC en AWS</h3>
-                                <p>nginx e IIS en EC2, y una VPC con subred pública y privada a la que solo se entra por SSH a través de un bastión.</p>
-                                <ul class="pildoras"><li>AWS EC2</li><li>VPC</li><li>SSH</li><li>nginx</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="redes">
+                        <p class="log__fecha mono">oct 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Redes</span></p>
+                            <h3>Subnetting y análisis de tráfico</h3>
+                            <p>Calcular subredes y cuellos de botella, y leer capturas de Wireshark capa a capa: ARP, DNS y HTTP.</p>
+                            <ul class="pildoras"><li>Wireshark</li><li>Subnetting</li><li>ARP</li><li>DNS</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
 
-                    <article class="proyecto revelar" data-cat="hardware">
-                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" target="_blank" rel="noopener">
-                            <div class="proyecto__ventana">
-                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>diagnostico-hardware</span></div>
-                                <img src="proyectos/diagnostico-hardware/img/portada.png" alt="Estado de salud del SSD en CrystalDiskInfo" loading="lazy" width="800" height="450">
-                            </div>
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__meta"><span class="etiqueta-cat">Hardware</span> Fundamentos de Hardware</p>
-                                <h3>Diagnóstico de hardware</h3>
-                                <p>Revisión de un equipo real: UEFI, salud del SSD con S.M.A.R.T., test de memoria RAM y diagnóstico de averías de arranque.</p>
-                                <ul class="pildoras"><li>UEFI</li><li>S.M.A.R.T.</li><li>MemTest64</li><li>Soporte</li></ul>
-                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
-                            </div>
-                        </a>
-                    </article>
+                    <li class="log__item revelar" data-cat="hardware">
+                        <p class="log__fecha mono">oct 2026</p>
+                        <div class="log__contenido">
+                            <p class="log__meta"><span class="etiqueta-cat">Hardware</span></p>
+                            <h3>Diagnóstico de hardware</h3>
+                            <p>Revisar la UEFI, la salud del SSD con S.M.A.R.T., pasar un test de RAM y plantear el diagnóstico de averías de arranque.</p>
+                            <ul class="pildoras"><li>S.M.A.R.T.</li><li>MemTest64</li><li>UEFI</li></ul>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
+                </ol>
 
-                </div>
+                <a class="repo revelar" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io" target="_blank" rel="noopener">
+                    <svg class="repo__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
+                    <span><strong>Todas mis prácticas, paso a paso</strong><span class="mono">github.com/Maite-Willinski</span></span>
+                    <span class="repo__flecha" aria-hidden="true">↗</span>
+                </a>
             </div>
         </section>
 

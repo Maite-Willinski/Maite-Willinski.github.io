@@ -164,7 +164,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 /* ---------- 6. Filtros de proyectos ---------- */
 (function filtros() {
-    const botones = $$('.filtro'), proyectos = $$('.proyecto');
+    const botones = $$('.filtro'), proyectos = $$('.log__item');
     botones.forEach(b => b.addEventListener('click', () => {
         botones.forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', x === b); });
         const f = b.dataset.filtro;
@@ -174,22 +174,6 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             if (ver) p.classList.add('visible');
         });
     }));
-})();
-
-/* ---------- 7. Tarjetas con inclinación 3D y brillo ---------- */
-(function inclinar() {
-    if (menosMovimiento || tactil) return;
-    $$('.proyecto__enlace').forEach(card => {
-        card.addEventListener('pointermove', e => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--ry', `${(x - .5) * 7}deg`);
-            card.style.setProperty('--rx', `${(.5 - y) * 7}deg`);
-            card.style.setProperty('--mx', `${x * 100}%`);
-            card.style.setProperty('--my', `${y * 100}%`);
-        });
-        card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
-    });
 })();
 
 /* ---------- 8. Terminal interactiva ---------- */
@@ -223,7 +207,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             '<span class="rosa">redes-windows-ubuntu/</span>  IP estática, firewall y archivo hosts',
             '<span class="rosa">servidores-web-aws/</span>    EC2, nginx, IIS y VPC con bastión',
             '<span class="rosa">diagnostico-hardware/</span>  UEFI, S.M.A.R.T. y test de RAM',
-            '→ más abajo, en la sección Proyectos'
+            '→ todas, paso a paso, en github.com/Maite-Willinski'
         ],
         'cat skills.conf': () => [
             '[sistemas]  windows, linux, windows-server, active-directory, virtualbox',
