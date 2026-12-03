@@ -102,7 +102,8 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 
 ## ❁ Sobre la web
 
-- Hecha a mano con **HTML y CSS**, sin frameworks ni JavaScript.
+- Hecha a mano con **HTML, CSS y JavaScript**, sin frameworks ni librerías.
+- Fondo con una **red de nodos animada** en canvas, **terminal interactiva** con comandos, filtros de proyectos y tarjetas con efecto 3D.
 - Pensada para el **móvil**, porque los reclutadores suelen abrir los enlaces desde el teléfono.
 - **Accesible:** se puede navegar con el teclado, el contraste está comprobado (WCAG AA) y respeta la opción de "reducir movimiento".
 - Paleta lavanda, violeta y rosa empolvado, a juego con mi CV.
@@ -113,6 +114,7 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 ```
 ├── index.html          Página principal
 ├── css/style.css       Estilos
+├── js/main.js          Interacciones (red animada, terminal, filtros)
 ├── img/                Foto de la web
 ├── assets/             CV en PDF
 └── proyectos/

@@ -3,30 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maite Willinski · Técnica SMR y estudiante de ASIR</title>
-    <meta name="description" content="Portafolio de Maite Willinski: técnica en Sistemas Microinformáticos y Redes y estudiante de ASIR. Busco prácticas duales en sistemas, redes o soporte.">
+    <title>Maite Willinski · Sistemas, redes y soporte</title>
+    <meta name="description" content="Portafolio de Maite Willinski: técnica en SMR y estudiante de ASIR. Prácticas de sistemas, redes y cloud documentadas paso a paso. Busco prácticas duales.">
+    <meta name="theme-color" content="#F1ECFA">
+    <meta property="og:title" content="Maite Willinski · Sistemas, redes y soporte">
+    <meta property="og:description" content="Técnica en SMR · Estudiante de ASIR · Busco prácticas duales">
+    <meta property="og:image" content="https://maite-willinski.github.io/img/foto.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237A4FC0'/%3E%3Cstop offset='1' stop-color='%23E7A3C3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='white'%3Em%3C/text%3E%3C/svg%3E">
 
-    <!-- Tipografías: Fraunces (títulos), Inter (texto), JetBrains Mono (terminal) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-    <!-- ===== CABECERA ===== -->
-    <header class="cabecera">
+    <!-- Fondo: brillo iridiscente + red de nodos -->
+    <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <header class="cabecera" id="cabecera">
         <div class="contenedor cabecera__dentro">
-            <a class="logo" href="#inicio">Maite<span>.</span></a>
+            <a class="logo" href="#inicio" aria-label="Inicio">
+                <span class="logo__punto" aria-hidden="true"></span><span>maite<span class="logo__tld">.sys</span></span>
+            </a>
+            <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+                <span></span><span></span>
+            </button>
             <nav aria-label="Navegación principal">
-                <ul class="menu">
+                <ul class="menu" id="menu">
                     <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
                     <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
                     <li><a href="#trayectoria">Trayectoria</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a class="menu__cta" href="#contacto">Contacto</a></li>
                 </ul>
             </nav>
         </div>
@@ -34,345 +45,337 @@
 
     <main id="contenido">
 
-        <!-- ===== 1. INICIO ===== -->
+        <!-- ===== INICIO ===== -->
         <section class="inicio" id="inicio">
+            <canvas class="red" id="red" aria-hidden="true"></canvas>
             <div class="contenedor inicio__dentro">
                 <div class="inicio__texto">
-                    <p class="inicio__saludo">Hola, soy</p>
-                    <h1 class="inicio__nombre">Maite Willinski</h1>
-                    <p class="inicio__titular">
-                        Técnica en SMR <span class="punto" aria-hidden="true">·</span>
-                        Estudiante de ASIR <span class="punto" aria-hidden="true">·</span>
-                        Busco prácticas duales
+                    <p class="estado revelar"><span class="estado__led" aria-hidden="true"></span> Disponible para prácticas duales · feb/mar 2027</p>
+                    <h1 class="inicio__nombre revelar">
+                        <span class="inicio__hola">Hola, soy</span>
+                        <span class="iridiscente">Maite Willinski</span>
+                    </h1>
+                    <p class="inicio__rol revelar">
+                        <span class="mono" aria-hidden="true">&gt;</span>
+                        <span class="escribiendo" id="escribiendo" data-frases='["Técnica en Sistemas Microinformáticos y Redes","Estudiante de ASIR · FP Dual","Sistemas · Redes · Soporte técnico"]'>Técnica en SMR · Estudiante de ASIR</span><span class="cursor" aria-hidden="true"></span>
                     </p>
-                    <p class="inicio__intro">
-                        Me interesan la administración de sistemas, las redes y el soporte técnico.
-                        Disponible para prácticas duales desde febrero/marzo de 2027.
+                    <p class="inicio__intro revelar">
+                        Monto, configuro y, cuando algo se rompe, lo arreglo. Documento cada práctica paso a paso,
+                        con capturas reales y los problemas que me encontré por el camino.
                     </p>
-                    <div class="botones">
-                        <!-- Pon tu CV en assets/ con este nombre (ver nota sobre el teléfono) -->
-                        <a class="boton" href="assets/CV_Maite_Willinski.pdf" download>
+                    <div class="botones revelar">
+                        <a class="boton" href="#proyectos">
+                            Ver proyectos
+                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                        </a>
+                        <a class="boton boton--cristal" id="boton-cv" href="assets/CV_Maite_Willinski.pdf" download>
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
                             Descargar CV
                         </a>
-                        <a class="boton boton--borde" href="#proyectos">Ver proyectos</a>
                     </div>
                 </div>
 
-                <div class="inicio__foto">
-                    <img class="foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="280" height="280">
+                <div class="inicio__foto revelar">
+                    <div class="orbita" aria-hidden="true">
+                        <span class="orbita__nodo orbita__nodo--1">ssh</span>
+                        <span class="orbita__nodo orbita__nodo--2">dns</span>
+                        <span class="orbita__nodo orbita__nodo--3">stp</span>
+                    </div>
+                    <img class="foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="300" height="300">
+                    <div class="chapa chapa--a"><span class="mono">uptime</span> SMR → ASIR</div>
+                    <div class="chapa chapa--b"><span class="mono">ping</span> Écija, Sevilla</div>
                 </div>
             </div>
+
+            <ul class="cifras contenedor" aria-label="En cifras">
+                <li class="revelar"><strong data-contar="400">400</strong><span>horas de prácticas en soporte informático</span></li>
+                <li class="revelar"><strong data-contar="6">6</strong><span>prácticas documentadas paso a paso</span></li>
+                <li class="revelar"><strong>2</strong><span>ciclos de FP: SMR y ASIR</span></li>
+                <li class="revelar"><strong>~300 h</strong><span>de prácticas duales que busco</span></li>
+            </ul>
         </section>
 
-        <!-- ===== 2. SOBRE MÍ + TERMINAL ===== -->
-        <section class="seccion seccion--niebla" id="sobre-mi">
+        <!-- ===== SOBRE MÍ + TERMINAL ===== -->
+        <section class="seccion" id="sobre-mi">
             <div class="contenedor">
-                <h2 class="titulo">Sobre mí</h2>
+                <header class="cabeza revelar">
+                    <p class="cabeza__num mono">01 · whoami</p>
+                    <h2 class="cabeza__titulo">Sobre <em>mí</em></h2>
+                </header>
+
                 <div class="sobre-mi">
-                    <div class="sobre-mi__texto">
-                        <p>
-                            Soy técnica en Sistemas Microinformáticos y Redes y estudio el primer curso de
-                            Administración de Sistemas Informáticos en Red (ASIR) en modalidad dual.
+                    <div class="sobre-mi__texto revelar">
+                        <p class="destacado">
+                            Soy técnica en Sistemas Microinformáticos y Redes y estudio 1.º de ASIR en modalidad dual.
                         </p>
                         <p>
-                            En SMR hice 400 horas de prácticas como técnica de soporte en PC Plasma: formateos,
-                            clonación de discos, mantenimiento de equipos, diagnóstico de averías y atención a clientes.
+                            En SMR hice <strong>400 horas de prácticas como técnica de soporte</strong> en PC Plasma:
+                            formateos, clonación de discos, mantenimiento de equipos, diagnóstico de averías y atención a clientes.
                         </p>
                         <p>
-                            Ahora en ASIR estoy aprendiendo virtualización, análisis de tráfico con Wireshark,
-                            protocolos de red y Active Directory. Mi objetivo es seguir creciendo en sistemas y
-                            redes y conseguir certificaciones profesionales.
+                            Ahora en ASIR trabajo con virtualización, Linux, Windows Server, AWS, Wireshark y switches Cisco.
+                            Lo que más me gusta es entender <em>por qué</em> algo falla y dejarlo documentado para que no vuelva a pasar.
+                        </p>
+                        <p>
+                            Mi objetivo: crecer en administración de sistemas y redes y sacarme certificaciones profesionales.
                         </p>
                     </div>
 
-                    <div class="terminal" aria-label="Resumen en formato terminal">
-                        <div class="terminal__barra" aria-hidden="true">
-                            <span></span><span></span><span></span>
+                    <div class="terminal revelar" id="terminal">
+                        <div class="terminal__barra">
+                            <span class="terminal__luces" aria-hidden="true"><i></i><i></i><i></i></span>
                             <p>maite@portfolio: ~</p>
                         </div>
-<pre class="terminal__cuerpo"><code><span class="prompt">maite@portfolio:~$</span> whoami
-maite willinski
-<span class="prompt">maite@portfolio:~$</span> cat estudios.txt
-SMR · titulada (2022 – 2025)
-ASIR · 1.º curso, FP Dual (2026 – actualidad)
-<span class="prompt">maite@portfolio:~$</span> cat experiencia.txt
-Soporte informático · PC Plasma · 400 h
-<span class="prompt">maite@portfolio:~$</span> cat busco.txt
-Prácticas duales · feb/mar 2027 · ~300 h
-<span class="prompt">maite@portfolio:~$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
+                        <div class="terminal__cuerpo" id="terminal-cuerpo" aria-live="polite">
+                            <p><span class="prompt">maite@portfolio:~$</span> whoami</p>
+                            <p>maite willinski · técnica SMR · estudiante de ASIR</p>
+                            <p class="terminal__pista">Escribe <b>help</b> para ver los comandos ♡</p>
+                        </div>
+                        <form class="terminal__linea" id="terminal-form" autocomplete="off">
+                            <label class="prompt" for="terminal-input">maite@portfolio:~$</label>
+                            <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Escribe un comando">
+                        </form>
+                        <div class="terminal__atajos" aria-label="Comandos rápidos">
+                            <button type="button" data-cmd="help">help</button>
+                            <button type="button" data-cmd="ls proyectos">ls proyectos</button>
+                            <button type="button" data-cmd="cat disponibilidad.txt">disponibilidad</button>
+                            <button type="button" data-cmd="ping maite">ping maite</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== 3. HABILIDADES ===== -->
-        <section class="seccion" id="habilidades">
-            <div class="contenedor">
-                <h2 class="titulo">Habilidades</h2>
-                <div class="rejilla rejilla--habilidades">
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                        <h3>Sistemas</h3>
-                        <ul>
-                            <li>Windows y Linux</li>
-                            <li>Active Directory (prácticas de clase)</li>
-                            <li>Virtualización y dual boot</li>
-                        </ul>
-                    </article>
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
-                        <h3>Redes</h3>
-                        <ul>
-                            <li>TCP/IP, DHCP, DNS y VLAN</li>
-                            <li>Wireshark</li>
-                            <li>Packet Tracer</li>
-                        </ul>
-                    </article>
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
-                        <h3>Soporte y hardware</h3>
-                        <ul>
-                            <li>Diagnóstico de averías</li>
-                            <li>Formateo, clonación y mantenimiento</li>
-                        </ul>
-                    </article>
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg>
-                        <h3>Iniciación</h3>
-                        <ul>
-                            <li>AWS</li>
-                            <li>Bases de datos</li>
-                            <li>Ofimática</li>
-                        </ul>
-                    </article>
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>
-                        <h3>Competencias</h3>
-                        <ul>
-                            <li>Resolución de problemas</li>
-                            <li>Atención al cliente</li>
-                            <li>Trabajo en equipo</li>
-                            <li>Ganas de aprender</li>
-                        </ul>
-                    </article>
-                    <article class="tarjeta">
-                        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                        <h3>Idiomas</h3>
-                        <ul>
-                            <li>Español · nativo</li>
-                            <li>Inglés · A2, en aprendizaje</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== 4. PROYECTOS ===== -->
+        <!-- ===== PROYECTOS ===== -->
         <section class="seccion seccion--niebla" id="proyectos">
             <div class="contenedor">
-                <h2 class="titulo">Proyectos</h2>
-                <p class="subtitulo">Prácticas de clase documentadas paso a paso, con capturas reales. Cada una tiene su README en GitHub.</p>
+                <header class="cabeza revelar">
+                    <p class="cabeza__num mono">02 · ls ~/proyectos</p>
+                    <h2 class="cabeza__titulo">Proyectos <em>documentados</em></h2>
+                    <p class="cabeza__texto">Prácticas de clase con capturas reales, problemas y soluciones. Cada una tiene su README en GitHub.</p>
+                </header>
 
-                <div class="rejilla rejilla--proyectos">
-                    <!--
-                        PLANTILLA DE TARJETA — copia este bloque para cada proyecto nuevo.
-                        <article class="proyecto">
-                            <img class="proyecto__captura" src="img/proyectos/nombre.png" alt="Descripción de la captura" loading="lazy">
-                            <div class="proyecto__cuerpo">
-                                <p class="proyecto__modulo">Módulo · Curso</p>
-                                <h3>Nombre del proyecto</h3>
-                                <p>Dos o tres líneas sobre qué hice y qué demuestra.</p>
-                                <ul class="etiquetas">
-                                    <li>Linux</li>
-                                    <li>Packet Tracer</li>
-                                </ul>
-                                <a class="enlace" href="https://github.com/USUARIO/REPO">Ver README →</a>
+                <div class="filtros revelar" role="group" aria-label="Filtrar proyectos">
+                    <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button class="filtro" data-filtro="redes" aria-pressed="false">Redes</button>
+                    <button class="filtro" data-filtro="sistemas" aria-pressed="false">Sistemas</button>
+                    <button class="filtro" data-filtro="cloud" aria-pressed="false">Cloud</button>
+                    <button class="filtro" data-filtro="hardware" aria-pressed="false">Hardware</button>
+                </div>
+
+                <div class="proyectos" id="lista-proyectos">
+
+                    <article class="proyecto revelar" data-cat="redes">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>conmutacion-stp</span></div>
+                                <img src="proyectos/conmutacion-stp/img/portada.png" alt="Dominios de colisión y difusión en Packet Tracer" loading="lazy" width="800" height="450">
                             </div>
-                        </article>
-                    -->
-
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/redes-wireshark/img/wireshark_http.png" alt="Captura de una petición HTTP en Wireshark" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Planificación y Administración de Redes · ASIR</p>
-                            <h3>Direccionamiento IP y tráfico con Wireshark</h3>
-                            <p>Cálculo de subredes y cuellos de botella en una topología de Packet Tracer, y análisis capa a capa de capturas reales de ARP, DNS y HTTP.</p>
-                            <ul class="etiquetas">
-                                <li>Wireshark</li>
-                                <li>Subnetting</li>
-                                <li>ARP</li>
-                                <li>DNS</li>
-                                <li>HTTP</li>
-                                <li>Packet Tracer</li>
-                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Redes</span> Planificación y Administración de Redes</p>
+                                <h3>Switches Cisco y Spanning Tree</h3>
+                                <p>Dominios de colisión y difusión, VLSM, un switch Cisco configurado por consola, PortFast y STP rompiendo el bucle de un anillo.</p>
+                                <ul class="pildoras"><li>Cisco IOS</li><li>STP</li><li>VLSM</li><li>Packet Tracer</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     </article>
 
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/conmutacion-stp/img/dominios.png" alt="Dominios de colisión y de difusión en Packet Tracer" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Planificación y Administración de Redes · ASIR</p>
-                            <h3>Switches Cisco y Spanning Tree</h3>
-                            <p>Dominios de colisión y difusión, subnetting con VLSM, configuración de un switch Cisco por consola, PortFast y Spanning Tree en un anillo de switches.</p>
-                            <ul class="etiquetas">
-                                <li>Cisco IOS</li>
-                                <li>STP</li>
-                                <li>VLSM</li>
-                                <li>Packet Tracer</li>
-                                <li>ARP</li>
-                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                    <article class="proyecto revelar" data-cat="redes">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>redes-wireshark</span></div>
+                                <img src="proyectos/redes-wireshark/img/portada.png" alt="Captura de una petición HTTP en Wireshark" loading="lazy" width="800" height="450">
+                            </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Redes</span> Planificación y Administración de Redes</p>
+                                <h3>Direccionamiento IP y Wireshark</h3>
+                                <p>Subnetting y cuellos de botella en una topología, y análisis capa a capa de capturas reales de ARP, DNS y HTTP.</p>
+                                <ul class="pildoras"><li>Wireshark</li><li>Subnetting</li><li>ARP</li><li>DNS</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     </article>
 
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/arranque-dual-grub/img/grubinstall.png" alt="Terminal recuperando GRUB con chroot y grub-install" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Implantación de Sistemas Operativos · ASIR</p>
-                            <h3>Arranque dual y recuperación de GRUB</h3>
-                            <p>Windows 11 y Ubuntu en una VM con UEFI y Secure Boot. Borré la partición EFI a propósito y recuperé los dos sistemas desde la línea de comandos.</p>
-                            <ul class="etiquetas">
-                                <li>VirtualBox</li>
-                                <li>UEFI</li>
-                                <li>GRUB</li>
-                                <li>Linux</li>
-                                <li>Windows 11</li>
-                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                    <article class="proyecto revelar" data-cat="sistemas">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>arranque-dual-grub</span></div>
+                                <img src="proyectos/arranque-dual-grub/img/portada.png" alt="Terminal recuperando GRUB con chroot" loading="lazy" width="800" height="450">
+                            </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Sistemas</span> Implantación de Sistemas Operativos</p>
+                                <h3>Arranque dual y recuperación de GRUB</h3>
+                                <p>Windows 11 y Ubuntu con UEFI y Secure Boot. Borré la partición EFI a propósito y recuperé los dos sistemas desde la terminal.</p>
+                                <ul class="pildoras"><li>VirtualBox</li><li>UEFI</li><li>GRUB</li><li>chroot</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     </article>
 
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/servidores-web-aws/img/ssh.png" alt="Conexión SSH a una instancia de Ubuntu en AWS" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Implantación de Sistemas Operativos · ASIR</p>
-                            <h3>Servidores y VPC en AWS</h3>
-                            <p>Servidores en EC2 con nginx e IIS, y una VPC con subred pública y privada a la que se accede por SSH a través de un bastión.</p>
-                            <ul class="etiquetas">
-                                <li>AWS EC2</li>
-                                <li>VPC</li>
-                                <li>SSH</li>
-                                <li>nginx</li>
-                                <li>IIS</li>
-                                                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                    <article class="proyecto revelar" data-cat="sistemas redes">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>redes-windows-ubuntu</span></div>
+                                <img src="proyectos/redes-windows-ubuntu/img/portada.png" alt="Archivo de netplan con IP estática" loading="lazy" width="800" height="450">
+                            </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Sistemas</span> Implantación de Sistemas Operativos</p>
+                                <h3>Red en Windows y Ubuntu</h3>
+                                <p>IP estática con PowerShell y netplan, regla de firewall para el ping, puertos desde la terminal y resolución con el archivo hosts.</p>
+                                <ul class="pildoras"><li>PowerShell</li><li>netplan</li><li>Firewall</li><li>DNS</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     </article>
 
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/redes-windows-ubuntu/img/netplan.png" alt="Archivo de netplan con IP estática en Ubuntu" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Implantación de Sistemas Operativos · ASIR</p>
-                            <h3>Configuración de red en Windows y Ubuntu</h3>
-                            <p>IP estática con PowerShell y netplan, regla de firewall para el ping, puertos abiertos desde la terminal y resolución DNS con el archivo hosts.</p>
-                            <ul class="etiquetas">
-                                <li>PowerShell</li>
-                                <li>netplan</li>
-                                <li>Firewall</li>
-                                <li>DNS</li>
-                                <li>Linux</li>
-                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                    <article class="proyecto revelar" data-cat="cloud">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>servidores-web-aws</span></div>
+                                <img src="proyectos/servidores-web-aws/img/portada.png" alt="Conexión SSH a una instancia de AWS" loading="lazy" width="800" height="450">
+                            </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Cloud</span> Implantación de Sistemas Operativos</p>
+                                <h3>Servidores y VPC en AWS</h3>
+                                <p>nginx e IIS en EC2, y una VPC con subred pública y privada a la que solo se entra por SSH a través de un bastión.</p>
+                                <ul class="pildoras"><li>AWS EC2</li><li>VPC</li><li>SSH</li><li>nginx</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     </article>
 
-                    <article class="proyecto">
-                        <img class="proyecto__captura" src="proyectos/diagnostico-hardware/img/crystaldisk.png" alt="Estado de salud del SSD en CrystalDiskInfo" loading="lazy">
-                        <div class="proyecto__cuerpo">
-                            <p class="proyecto__modulo">Fundamentos de Hardware · ASIR</p>
-                            <h3>Diagnóstico de hardware</h3>
-                            <p>Revisión de un equipo real: UEFI, salud del SSD con S.M.A.R.T., test de memoria RAM, rendimiento de la CPU y diagnóstico de averías de arranque.</p>
-                            <ul class="etiquetas">
-                                <li>CrystalDiskInfo</li>
-                                <li>MemTest64</li>
-                                <li>UEFI</li>
-                                <li>Soporte</li>
-                            </ul>
-                            <a class="enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" target="_blank" rel="noopener">Ver README →</a>
-                        </div>
+                    <article class="proyecto revelar" data-cat="hardware">
+                        <a class="proyecto__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" target="_blank" rel="noopener">
+                            <div class="proyecto__ventana">
+                                <div class="proyecto__barra" aria-hidden="true"><i></i><i></i><i></i><span>diagnostico-hardware</span></div>
+                                <img src="proyectos/diagnostico-hardware/img/portada.png" alt="Estado de salud del SSD en CrystalDiskInfo" loading="lazy" width="800" height="450">
+                            </div>
+                            <div class="proyecto__cuerpo">
+                                <p class="proyecto__meta"><span class="etiqueta-cat">Hardware</span> Fundamentos de Hardware</p>
+                                <h3>Diagnóstico de hardware</h3>
+                                <p>Revisión de un equipo real: UEFI, salud del SSD con S.M.A.R.T., test de memoria RAM y diagnóstico de averías de arranque.</p>
+                                <ul class="pildoras"><li>UEFI</li><li>S.M.A.R.T.</li><li>MemTest64</li><li>Soporte</li></ul>
+                                <span class="proyecto__ver">Ver README <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HABILIDADES ===== -->
+        <section class="seccion" id="habilidades">
+            <div class="contenedor">
+                <header class="cabeza revelar">
+                    <p class="cabeza__num mono">03 · cat skills.conf</p>
+                    <h2 class="cabeza__titulo">Con qué <em>trabajo</em></h2>
+                </header>
+
+                <div class="habilidades">
+                    <article class="hab revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                        <h3>Sistemas</h3>
+                        <ul class="pildoras"><li>Windows</li><li>Linux · Ubuntu</li><li>Windows Server</li><li>Active Directory</li><li>VirtualBox</li><li>UEFI · GRUB</li><li>PowerShell</li></ul>
+                    </article>
+                    <article class="hab revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+                        <h3>Redes</h3>
+                        <ul class="pildoras"><li>TCP/IP</li><li>Subnetting · VLSM</li><li>DHCP · DNS</li><li>VLAN</li><li>Spanning Tree</li><li>Cisco IOS</li><li>Wireshark</li><li>Packet Tracer</li></ul>
+                    </article>
+                    <article class="hab revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg>
+                        <h3>Cloud y servicios</h3>
+                        <ul class="pildoras"><li>AWS EC2</li><li>VPC</li><li>SSH con claves</li><li>RDP</li><li>nginx</li><li>IIS</li></ul>
+                    </article>
+                    <article class="hab revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+                        <h3>Soporte y hardware</h3>
+                        <ul class="pildoras"><li>Diagnóstico de averías</li><li>Formateo y clonación</li><li>Mantenimiento</li><li>Atención al cliente</li></ul>
+                    </article>
+                    <article class="hab hab--suave revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>
+                        <h3>Cómo trabajo</h3>
+                        <ul class="pildoras"><li>Resolución de problemas</li><li>Documentar cada paso</li><li>Trabajo en equipo</li><li>Ganas de aprender</li></ul>
+                    </article>
+                    <article class="hab hab--suave revelar">
+                        <svg class="hab__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h12v14H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h12v-4"/></svg>
+                        <h3>Próximos objetivos</h3>
+                        <ul class="pildoras"><li>Bases de datos (iniciación)</li><li>Inglés · A2, en aprendizaje</li><li>Certificación Cisco NetAcad</li><li>AWS Cloud Practitioner</li></ul>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- ===== 5. EXPERIENCIA Y FORMACIÓN ===== -->
-        <section class="seccion" id="trayectoria">
+        <!-- ===== TRAYECTORIA ===== -->
+        <section class="seccion seccion--niebla" id="trayectoria">
             <div class="contenedor">
-                <h2 class="titulo">Experiencia y formación</h2>
-                <ol class="linea-tiempo">
-                    <li class="hito">
+                <header class="cabeza revelar">
+                    <p class="cabeza__num mono">04 · git log --oneline</p>
+                    <h2 class="cabeza__titulo">Mi <em>trayectoria</em></h2>
+                </header>
+
+                <ol class="linea" id="linea">
+                    <li class="hito revelar">
+                        <span class="hito__commit mono">HEAD → main</span>
                         <p class="hito__fecha">2026 – actualidad</p>
                         <h3>CFGS Administración de Sistemas Informáticos en Red (ASIR)</h3>
                         <p class="hito__lugar">IES Aguadulce · 1.º curso · FP Dual</p>
-                        <ul>
-                            <li>Virtualización y arranque dual de sistemas operativos.</li>
-                            <li>Análisis de tráfico de red con Wireshark (ARP, DNS y HTTPS).</li>
-                            <li>Active Directory y redes con Packet Tracer: direccionamiento IP, DHCP y VLAN.</li>
-                            <li>Iniciación a AWS y a bases de datos.</li>
-                        </ul>
+                        <p>Virtualización y arranque dual, Wireshark (ARP, DNS, HTTPS), conmutación y Spanning Tree, Active Directory, AWS y bases de datos.</p>
                     </li>
-                    <li class="hito hito--trabajo">
+                    <li class="hito hito--trabajo revelar">
+                        <span class="hito__commit mono">feat: soporte</span>
                         <p class="hito__fecha">Octubre – diciembre de 2025</p>
                         <h3>Prácticas de técnico de soporte informático</h3>
                         <p class="hito__lugar">PC Plasma · 400 horas (FCT de SMR)</p>
-                        <ul>
-                            <li>Formateo, clonación de discos e instalación limpia de sistemas, con copia y migración de datos.</li>
-                            <li>Limpieza y mantenimiento preventivo de equipos en taller.</li>
-                            <li>Diagnóstico y reparación de averías sencillas de hardware y software.</li>
-                            <li>Instalación de software y controladores, control de inventario y atención a clientes.</li>
-                        </ul>
+                        <p>Formateo, clonación de discos e instalación limpia con migración de datos, mantenimiento en taller, diagnóstico y reparación de averías, inventario y atención a clientes.</p>
                     </li>
-                    <li class="hito">
+                    <li class="hito revelar">
+                        <span class="hito__commit mono">init</span>
                         <p class="hito__fecha">2022 – 2025</p>
                         <h3>CFGM Sistemas Microinformáticos y Redes (SMR)</h3>
                         <p class="hito__lugar">IES Virgen del Carmen</p>
-                        <ul>
-                            <li>Montaje y mantenimiento de equipos, redes locales y servicios de red (DNS, DHCP y FTP).</li>
-                            <li>Sistemas operativos monopuesto y en red; seguridad: copias, antivirus y firewalls.</li>
-                            <li>Packet Tracer: red inalámbrica con WPA2, VLAN y RADIUS, y VPN entre redes locales.</li>
-                        </ul>
+                        <p>Montaje y mantenimiento de equipos, redes locales, servicios de red (DNS, DHCP, FTP), seguridad y Packet Tracer: Wi-Fi con WPA2, VLAN y RADIUS, y VPN entre redes.</p>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- ===== 6. CONTACTO ===== -->
-        <section class="seccion seccion--niebla" id="contacto">
-            <div class="contenedor contacto">
-                <h2 class="titulo titulo--centro">Contacto</h2>
-                <p class="subtitulo">¿Tienes una plaza de prácticas duales en sistemas, redes o soporte? Me encantará hablar contigo.</p>
-                <ul class="contacto__lista">
-                    <li>
-                        <a class="contacto__enlace" href="mailto:maitewillinskigonzalez@gmail.com">
+        <!-- ===== CONTACTO ===== -->
+        <section class="seccion contacto" id="contacto">
+            <div class="contenedor">
+                <div class="contacto__tarjeta revelar">
+                    <p class="cabeza__num mono">05 · ping maite</p>
+                    <h2 class="contacto__titulo">¿Tienes una plaza de <span class="iridiscente">prácticas duales</span>?</h2>
+                    <p class="contacto__texto">Busco unas 300 horas en administración de sistemas, redes o soporte técnico a partir de febrero/marzo de 2027. Me encantará hablar contigo.</p>
+                    <div class="contacto__botones">
+                        <a class="boton" href="mailto:maitewillinskigonzalez@gmail.com">
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                            maitewillinskigonzalez@gmail.com
+                            Escríbeme
                         </a>
-                    </li>
-                    <li>
-                        <a class="contacto__enlace" href="https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/" target="_blank" rel="noopener">
+                        <a class="boton boton--cristal" href="https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/" target="_blank" rel="noopener">
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
                             LinkedIn
                         </a>
-                    </li>
-                    <li>
-                        <a class="contacto__enlace" href="https://github.com/Maite-Willinski" target="_blank" rel="noopener">
+                        <a class="boton boton--cristal" href="https://github.com/Maite-Willinski" target="_blank" rel="noopener">
                             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
                             GitHub
                         </a>
-                    </li>
-                </ul>
-                <p class="contacto__ubicacion">
-                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                    Écija (Sevilla)
-                </p>
+                    </div>
+                    <button class="copiar mono" id="copiar" type="button" data-texto="maitewillinskigonzalez@gmail.com">
+                        maitewillinskigonzalez@gmail.com <span id="copiar-estado">· copiar</span>
+                    </button>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="pie">
-        <p>© 2026 Maite Willinski · Hecho a mano con HTML y CSS</p>
+        <div class="contenedor pie__dentro">
+            <p>© 2026 Maite Willinski · Hecho a mano con HTML, CSS y JavaScript, sin librerías</p>
+            <p class="mono pie__estado"><span class="estado__led" aria-hidden="true"></span> todos los servicios operativos ♡</p>
+        </div>
     </footer>
 </body>
 </html>
