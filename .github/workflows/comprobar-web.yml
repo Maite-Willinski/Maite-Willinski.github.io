@@ -1,0 +1,45 @@
+# Comprueba la web cada vez que se sube un cambio.
+# Si algo falla, GitHub lo marca con una cruz roja en el commit.
+name: Comprobar web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"   # cada lunes, por si algún enlace externo deja de funcionar
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    name: HTML y enlaces internos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar index.html y 404.html
+        run: python3 .github/scripts/comprobar_web.py index.html 404.html
+
+  enlaces:
+    name: Enlaces externos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar enlaces con lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn bloquea a los robots, y los enlaces a GitHub de este mismo repo se comprueban aparte
+          args: >-
+            --no-progress
+            --exclude linkedin.com
+            --exclude fonts.googleapis.com
+            --exclude fonts.gstatic.com
+            --exclude-path proyectos
+            --accept 200,206,429
+            index.html 404.html
+          fail: true

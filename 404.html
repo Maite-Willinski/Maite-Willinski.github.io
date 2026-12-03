@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · Paquete perdido · Maite Willinski</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237A4FC0'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%23F1ECFA'%3Em%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .error { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.2rem; }
+        .error__caja { width: min(100%, 38rem); }
+        .error__codigo { font-size: clamp(5rem, 20vw, 9rem); line-height: .9; letter-spacing: -.04em; margin: 0 0 .6rem; }
+        .error__codigo em { font-weight: 400; color: var(--violeta); }
+        .error .terminal { margin: 1.8rem 0 2rem; }
+        .error .terminal__cuerpo { height: auto; padding-bottom: 1.1rem; }
+        .error .nota { margin-top: 1.4rem; transform: rotate(-3deg); }
+    </style>
+</head>
+<body>
+    <main class="error">
+        <div class="error__caja">
+            <p class="cabeza__num mono">traceroute</p>
+            <h1 class="error__codigo">4<em>0</em>4</h1>
+            <p class="inicio__rol">Este paquete se ha perdido por la red.</p>
+
+            <div class="terminal">
+                <div class="terminal__barra">
+                    <span class="terminal__luces" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <p>maite@asir: ~</p>
+                </div>
+                <div class="terminal__cuerpo" id="ruta">
+                    <p><span class="prompt">maite@asir:~$</span> traceroute <span id="ruta-pedida">esta-pagina</span></p>
+                    <p> 1  maite-willinski.github.io   0.4 ms</p>
+                    <p> 2  * * *</p>
+                    <p> 3  * * *</p>
+                    <p class="terminal__pista">Destino inalcanzable: la página no existe o se ha movido.</p>
+                </div>
+            </div>
+
+            <div class="botones">
+                <a class="boton" href="/">Volver al inicio</a>
+                <a class="boton boton--linea" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io">Ver mis prácticas</a>
+            </div>
+            <p class="nota" aria-hidden="true">tranquilidad, que esto también se arregla</p>
+        </div>
+    </main>
+    <script>
+        // Muestra la ruta que se ha pedido en el traceroute
+        document.getElementById('ruta-pedida').textContent = location.pathname.slice(0, 60) || '/';
+    </script>
+</body>
+</html>

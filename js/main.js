@@ -15,7 +15,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const canvas = $('#red');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const colores = ['#B9A3E3', '#E7A3C3', '#7A4FC0', '#C9B6EC'];
+    const colores = ['#B9A3E3', '#7A4FC0', '#C9B6EC', '#B9A3E3'];
     let ancho, alto, nodos = [], paquetes = [], raton = { x: -999, y: -999 }, animando = true, dpr;
 
     function crear() {
@@ -23,7 +23,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
         ancho = canvas.offsetWidth; alto = canvas.offsetHeight;
         canvas.width = ancho * dpr; canvas.height = alto * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const total = Math.round(Math.min(70, Math.max(22, ancho * alto / 22000)));
+        const total = Math.round(Math.min(45, Math.max(16, ancho * alto / 32000)));
         nodos = Array.from({ length: total }, () => ({
             x: Math.random() * ancho, y: Math.random() * alto,
             vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
@@ -62,7 +62,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
         for (const p of paquetes) {
             const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
             const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
-            g.addColorStop(0, 'rgba(181, 72, 122, .95)'); g.addColorStop(1, 'rgba(231, 163, 195, 0)');
+            g.addColorStop(0, 'rgba(122, 79, 192, .9)'); g.addColorStop(1, 'rgba(185, 163, 227, 0)');
             ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
         }
     }
@@ -198,7 +198,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
         'cat sobre-mi.txt': () => [
             'Vengo de SMR, con 400 h de prácticas en soporte informático.',
             'Ahora en ASIR: Linux, Windows Server, AWS, Wireshark y switches Cisco.',
-            'Me gusta entender por qué algo falla y dejarlo documentado ♡'
+            'Me gusta entender por qué algo falla y dejarlo documentado.'
         ],
         'ls proyectos': () => [
             '<span class="rosa">conmutacion-stp/</span>       switches Cisco y Spanning Tree',
@@ -227,13 +227,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             'github:    github.com/Maite-Willinski'
         ],
         'ping maite': () => [
-            'PING maite (Écija, Sevilla): 56 bytes de ganas de aprender',
+            'PING maite (Écija, Sevilla) 56(84) bytes of data.',
             '64 bytes from maite: icmp_seq=1 ttl=64 time=0.4 ms',
             '64 bytes from maite: icmp_seq=2 ttl=64 time=0.3 ms',
             '--- maite ping statistics ---',
-            '2 paquetes enviados, 2 recibidos, <span class="rosa">0% de pérdida ♡</span>'
+            '2 paquetes enviados, 2 recibidos, <span class="rosa">0% de pérdida</span>'
         ],
-        sudo: () => ['[sudo] permiso concedido ♡ para contratarme: escríbeme a maitewillinskigonzalez@gmail.com'],
+        sudo: () => ['[sudo] permiso concedido. Para contratarme: maitewillinskigonzalez@gmail.com'],
     };
     const alias = { ls: 'ls proyectos', skills: 'cat skills.conf', 'sobre-mi': 'cat sobre-mi.txt', disponibilidad: 'cat disponibilidad.txt', ping: 'ping maite', ayuda: 'help' };
 
@@ -243,7 +243,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     function ejecutar(cmd) {
         cmd = cmd.trim(); if (!cmd) return;
         historial.push(cmd); pos = historial.length;
-        escribirLinea(`<span class="prompt">maite@portfolio:~$</span> ${cmd.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}`);
+        escribirLinea(`<span class="prompt">maite@asir:~$</span> ${cmd.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}`);
         const clave = cmd.toLowerCase();
         if (clave === 'clear') { cuerpo.innerHTML = ''; return; }
         const fn = comandos[clave] || comandos[alias[clave]] || (clave.startsWith('sudo') && comandos.sudo);

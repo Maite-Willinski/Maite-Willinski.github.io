@@ -4,30 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maite Willinski · Sistemas, redes y soporte</title>
-    <meta name="description" content="Portafolio de Maite Willinski: técnica en SMR y estudiante de ASIR. Prácticas de sistemas, redes y cloud documentadas paso a paso. Busco prácticas duales.">
+    <meta name="description" content="Maite Willinski, técnica en SMR y estudiante de ASIR. Diario de lo que voy aprendiendo en sistemas, redes y cloud. Busco prácticas duales desde febrero de 2027.">
     <meta name="theme-color" content="#F1ECFA">
-    <meta property="og:title" content="Maite Willinski · Sistemas, redes y soporte">
-    <meta property="og:description" content="Técnica en SMR · Estudiante de ASIR · Busco prácticas duales">
-    <meta property="og:image" content="https://maite-willinski.github.io/img/foto.jpg">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237A4FC0'/%3E%3Cstop offset='1' stop-color='%23E7A3C3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='white'%3Em%3C/text%3E%3C/svg%3E">
+    <link rel="canonical" href="https://maite-willinski.github.io/">
 
+    <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maite-willinski.github.io/">
+    <meta property="og:title" content="Maite Willinski · Sistemas, redes y soporte">
+    <meta property="og:description" content="Técnica en SMR · Estudiante de ASIR · Busco prácticas duales desde febrero de 2027">
+    <meta property="og:image" content="https://maite-willinski.github.io/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://maite-willinski.github.io/img/og.png">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237A4FC0'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%23F1ECFA'%3Em%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
 <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-    <!-- Fondo: brillo iridiscente + red de nodos -->
-    <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
-
     <header class="cabecera" id="cabecera">
         <div class="contenedor cabecera__dentro">
-            <a class="logo" href="#inicio" aria-label="Inicio">
-                <span class="logo__punto" aria-hidden="true"></span><span>maite<span class="logo__tld">.sys</span></span>
-            </a>
+            <a class="logo" href="#inicio" aria-label="Inicio">maite<span>@</span>asir<span class="logo__cursor" aria-hidden="true">_</span></a>
             <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
                 <span></span><span></span>
             </button>
@@ -37,7 +42,7 @@
                     <li><a href="#aprendizaje">Aprendizaje</a></li>
                     <li><a href="#habilidades">Habilidades</a></li>
                     <li><a href="#trayectoria">Trayectoria</a></li>
-                    <li><a class="menu__cta" href="#contacto">Contacto</a></li>
+                    <li><a class="menu__cta" href="#contacto">Hablemos</a></li>
                 </ul>
             </nav>
         </div>
@@ -50,89 +55,83 @@
             <canvas class="red" id="red" aria-hidden="true"></canvas>
             <div class="contenedor inicio__dentro">
                 <div class="inicio__texto">
-                    <p class="estado revelar"><span class="estado__led" aria-hidden="true"></span> Disponible para prácticas duales · feb/mar 2027</p>
-                    <h1 class="inicio__nombre revelar">
-                        <span class="inicio__hola">Hola, soy</span>
-                        <span class="iridiscente">Maite Willinski</span>
-                    </h1>
-                    <p class="inicio__rol revelar">
-                        <span class="mono" aria-hidden="true">&gt;</span>
-                        <span class="escribiendo" id="escribiendo" data-frases='["Técnica en Sistemas Microinformáticos y Redes","Estudiante de ASIR · FP Dual","Sistemas · Redes · Soporte técnico"]'>Técnica en SMR · Estudiante de ASIR</span><span class="cursor" aria-hidden="true"></span>
-                    </p>
+                    <p class="estado revelar"><span class="estado__led" aria-hidden="true"></span> buscando prácticas duales · feb/mar 2027</p>
+                    <h1 class="inicio__nombre revelar">Maite<br><em>Willinski</em></h1>
+                    <p class="inicio__rol revelar">Sistemas, redes y soporte técnico.</p>
                     <p class="inicio__intro revelar">
-                        Monto, configuro y, cuando algo se rompe, lo arreglo. Documento cada práctica paso a paso,
-                        con capturas reales y los problemas que me encontré por el camino.
+                        Empecé formateando y clonando discos en un taller de informática. Ahora, en ASIR,
+                        rompo el arranque de un sistema a propósito para aprender a recuperarlo.
+                        Me gusta entender <em>por qué</em> falla algo, no solo que vuelva a funcionar.
                     </p>
                     <div class="botones revelar">
-                        <a class="boton" href="#aprendizaje">
-                            Lo que sé hacer
-                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                        </a>
-                        <a class="boton boton--cristal" id="boton-cv" href="assets/CV_Maite_Willinski.pdf" download>
-                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-                            Descargar CV
-                        </a>
+                        <a class="boton" href="#aprendizaje">Lo que estoy aprendiendo <span aria-hidden="true">→</span></a>
+                        <a class="boton boton--linea" id="boton-cv" href="assets/CV_Maite_Willinski.pdf" download>Descargar CV</a>
                     </div>
                 </div>
 
-                <div class="inicio__foto revelar">
-                    <div class="orbita" aria-hidden="true">
-                        <span class="orbita__nodo orbita__nodo--1">ssh</span>
-                        <span class="orbita__nodo orbita__nodo--2">dns</span>
-                        <span class="orbita__nodo orbita__nodo--3">stp</span>
+                <!-- Ficha tipo neofetch -->
+                <div class="ficha-envoltura">
+                <p class="nota nota--ficha" aria-hidden="true">esta soy yo ↓</p>
+                <figure class="ficha revelar" aria-label="Ficha técnica de Maite">
+                    <div class="ficha__barra" aria-hidden="true"><i></i><i></i><i></i><span>maite@asir: ~ — neofetch</span></div>
+                    <div class="ficha__cuerpo">
+                        <picture>
+                            <source srcset="img/foto.webp" type="image/webp">
+                            <img class="ficha__foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="600" height="600">
+                        </picture>
+                        <dl class="ficha__datos mono">
+                            <div class="ficha__usuario"><b>maite</b>@<b>asir</b></div>
+                            <div class="ficha__raya" aria-hidden="true">──────────────</div>
+                            <div><dt>OS</dt><dd>ASIR 1.º · FP Dual</dd></div>
+                            <div><dt>Kernel</dt><dd>SMR (2022–2025)</dd></div>
+                            <div><dt>Uptime</dt><dd>400 h de soporte</dd></div>
+                            <div><dt>Shell</dt><dd>bash · PowerShell</dd></div>
+                            <div><dt>Packages</dt><dd>7 cosas aprendidas</dd></div>
+                            <div><dt>Location</dt><dd>Écija, Sevilla</dd></div>
+                            <div><dt>Status</dt><dd class="ficha__ok">disponible</dd></div>
+                            <div class="ficha__colores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </dl>
                     </div>
-                    <img class="foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="300" height="300">
-                    <div class="chapa chapa--a"><span class="mono">uptime</span> SMR → ASIR</div>
-                    <div class="chapa chapa--b"><span class="mono">ping</span> Écija, Sevilla</div>
+                </figure>
                 </div>
             </div>
-
-            <ul class="cifras contenedor" aria-label="En cifras">
-                <li class="revelar"><strong data-contar="400">400</strong><span>horas de prácticas en soporte informático</span></li>
-                <li class="revelar"><strong data-contar="7">7</strong><span>cosas aprendidas este curso, y subiendo</span></li>
-                <li class="revelar"><strong>2</strong><span>ciclos de FP: SMR y ASIR</span></li>
-                <li class="revelar"><strong>~300 h</strong><span>de prácticas duales que busco</span></li>
-            </ul>
         </section>
 
         <!-- ===== SOBRE MÍ + TERMINAL ===== -->
-        <section class="seccion" id="sobre-mi">
+        <section class="seccion seccion--lila" id="sobre-mi">
             <div class="contenedor">
                 <header class="cabeza revelar">
-                    <p class="cabeza__num mono">01 · whoami</p>
-                    <h2 class="cabeza__titulo">Sobre <em>mí</em></h2>
+                    <p class="cabeza__num mono">whoami</p>
+                    <h2 class="cabeza__titulo">Un poco de <span class="marca">mí</span></h2>
                 </header>
 
                 <div class="sobre-mi">
                     <div class="sobre-mi__texto revelar">
-                        <p class="destacado">
-                            Soy técnica en Sistemas Microinformáticos y Redes y estudio 1.º de ASIR en modalidad dual.
+                        <p class="destacado">Terminé SMR y ahora estudio 1.º de ASIR en dual. Busco una empresa donde hacer unas 300 horas de prácticas a partir de febrero.</p>
+                        <p>
+                            Mis 400 horas de FCT fueron en <strong>PC Plasma</strong>, como técnica de soporte:
+                            formatear, clonar discos sin perder datos del cliente, limpiar equipos, diagnosticar
+                            averías y atender en el mostrador.
                         </p>
                         <p>
-                            En SMR hice <strong>400 horas de prácticas como técnica de soporte</strong> en PC Plasma:
-                            formateos, clonación de discos, mantenimiento de equipos, diagnóstico de averías y atención a clientes.
+                            En ASIR estoy con Linux, Windows Server, AWS, Wireshark y switches Cisco. Cada práctica
+                            la documento con lo que salió mal y cómo lo arreglé, porque es lo que de verdad se aprende.
                         </p>
-                        <p>
-                            Ahora en ASIR trabajo con virtualización, Linux, Windows Server, AWS, Wireshark y switches Cisco.
-                            Lo que más me gusta es entender <em>por qué</em> algo falla y dejarlo documentado para que no vuelva a pasar.
-                        </p>
-                        <p>
-                            Mi objetivo: crecer en administración de sistemas y redes y sacarme certificaciones profesionales.
-                        </p>
+                        <p class="sobre-mi__firma">Maite</p>
                     </div>
 
                     <div class="terminal revelar" id="terminal">
                         <div class="terminal__barra">
                             <span class="terminal__luces" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <p>maite@portfolio: ~</p>
+                            <p>maite@asir: ~</p>
                         </div>
                         <div class="terminal__cuerpo" id="terminal-cuerpo" aria-live="polite">
-                            <p><span class="prompt">maite@portfolio:~$</span> whoami</p>
+                            <p><span class="prompt">maite@asir:~$</span> whoami</p>
                             <p>maite willinski · técnica SMR · estudiante de ASIR</p>
-                            <p class="terminal__pista">Escribe <b>help</b> para ver los comandos ♡</p>
+                            <p class="terminal__pista">prueba a escribir <b>help</b></p>
                         </div>
                         <form class="terminal__linea" id="terminal-form" autocomplete="off">
-                            <label class="prompt" for="terminal-input">maite@portfolio:~$</label>
+                            <label class="prompt" for="terminal-input">maite@asir:~$</label>
                             <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Escribe un comando">
                         </form>
                         <div class="terminal__atajos" aria-label="Comandos rápidos">
@@ -147,12 +146,12 @@
         </section>
 
         <!-- ===== APRENDIZAJE ===== -->
-        <section class="seccion seccion--niebla" id="aprendizaje">
+        <section class="seccion" id="aprendizaje">
             <div class="contenedor">
                 <header class="cabeza revelar">
-                    <p class="cabeza__num mono">02 · tail -f aprendizaje.log</p>
-                    <h2 class="cabeza__titulo">Lo que voy <em>aprendiendo</em></h2>
-                    <p class="cabeza__texto">Cada vez que aprendo algo nuevo en clase, lo añado aquí. Las prácticas completas, con capturas y paso a paso, están en GitHub.</p>
+                    <p class="cabeza__num mono">~/aprendizaje.log</p>
+                    <h2 class="cabeza__titulo">Lo que voy <span class="marca">aprendiendo</span></h2>
+                    <p class="cabeza__texto">Esto no es una lista de cosas que "domino": es un diario. Cada vez que algo me funciona (o me falla y entiendo por qué), lo apunto aquí. Las prácticas completas, con capturas, están en GitHub.</p>
                 </header>
 
                 <div class="filtros revelar" role="group" aria-label="Filtrar por área">
@@ -177,6 +176,8 @@
                         </div>
                     </li>
                 -->
+                <div class="log-envoltura">
+                <p class="nota nota--log" aria-hidden="true">lo último ↓</p>
                 <ol class="log" id="lista-aprendizaje">
                     <li class="log__item revelar" data-cat="redes">
                         <p class="log__fecha mono">nov 2026</p>
@@ -255,6 +256,7 @@
                         </div>
                     </li>
                 </ol>
+                </div>
 
                 <a class="repo revelar" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io" target="_blank" rel="noopener">
                     <svg class="repo__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
@@ -265,11 +267,12 @@
         </section>
 
         <!-- ===== HABILIDADES ===== -->
-        <section class="seccion" id="habilidades">
+        <!-- ===== HABILIDADES ===== -->
+        <section class="seccion seccion--lila" id="habilidades">
             <div class="contenedor">
                 <header class="cabeza revelar">
-                    <p class="cabeza__num mono">03 · cat skills.conf</p>
-                    <h2 class="cabeza__titulo">Con qué <em>trabajo</em></h2>
+                    <p class="cabeza__num mono">~/skills.conf</p>
+                    <h2 class="cabeza__titulo">Con qué <span class="marca">trabajo</span></h2>
                 </header>
 
                 <div class="habilidades">
@@ -308,11 +311,11 @@
         </section>
 
         <!-- ===== TRAYECTORIA ===== -->
-        <section class="seccion seccion--niebla" id="trayectoria">
+        <section class="seccion" id="trayectoria">
             <div class="contenedor">
                 <header class="cabeza revelar">
-                    <p class="cabeza__num mono">04 · git log --oneline</p>
-                    <h2 class="cabeza__titulo">Mi <em>trayectoria</em></h2>
+                    <p class="cabeza__num mono">git log --oneline</p>
+                    <h2 class="cabeza__titulo">De dónde <span class="marca">vengo</span></h2>
                 </header>
 
                 <ol class="linea" id="linea">
@@ -345,22 +348,13 @@
         <section class="seccion contacto" id="contacto">
             <div class="contenedor">
                 <div class="contacto__tarjeta revelar">
-                    <p class="cabeza__num mono">05 · ping maite</p>
-                    <h2 class="contacto__titulo">¿Tienes una plaza de <span class="iridiscente">prácticas duales</span>?</h2>
-                    <p class="contacto__texto">Busco unas 300 horas en administración de sistemas, redes o soporte técnico a partir de febrero/marzo de 2027. Me encantará hablar contigo.</p>
+                    <p class="cabeza__num mono">ping maite</p>
+                    <h2 class="contacto__titulo">¿Tienes una plaza de <span class="marca">prácticas</span>?</h2>
+                    <p class="contacto__texto">Unas 300 horas desde febrero/marzo de 2027, en sistemas, redes o soporte. Me encantará hablar contigo.</p>
                     <div class="contacto__botones">
-                        <a class="boton" href="mailto:maitewillinskigonzalez@gmail.com">
-                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                            Escríbeme
-                        </a>
-                        <a class="boton boton--cristal" href="https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/" target="_blank" rel="noopener">
-                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
-                            LinkedIn
-                        </a>
-                        <a class="boton boton--cristal" href="https://github.com/Maite-Willinski" target="_blank" rel="noopener">
-                            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
-                            GitHub
-                        </a>
+                        <a class="boton" href="mailto:maitewillinskigonzalez@gmail.com">Escríbeme un email</a>
+                        <a class="boton boton--linea" href="https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="boton boton--linea" href="https://github.com/Maite-Willinski" target="_blank" rel="noopener">GitHub</a>
                     </div>
                     <button class="copiar mono" id="copiar" type="button" data-texto="maitewillinskigonzalez@gmail.com">
                         maitewillinskigonzalez@gmail.com <span id="copiar-estado">· copiar</span>
@@ -372,8 +366,8 @@
 
     <footer class="pie">
         <div class="contenedor pie__dentro">
-            <p>© 2026 Maite Willinski · Hecho a mano con HTML, CSS y JavaScript, sin librerías</p>
-            <p class="mono pie__estado"><span class="estado__led" aria-hidden="true"></span> todos los servicios operativos ♡</p>
+            <p>Maite Willinski · 2026</p>
+            <p class="mono">HTML, CSS y JavaScript sin librerías · <a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io">ver el código</a></p>
         </div>
     </footer>
 </body>
