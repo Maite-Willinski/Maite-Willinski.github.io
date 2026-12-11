@@ -201,6 +201,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             'Me gusta entender por qué algo falla y dejarlo documentado.'
         ],
         'ls proyectos': () => [
+            '<span class="rosa">usuarios-servicios/</span>    usuarios, políticas y systemd',
             '<span class="rosa">conmutacion-stp/</span>       switches Cisco y Spanning Tree',
             '<span class="rosa">redes-wireshark/</span>       subnetting y capturas ARP, DNS, HTTP',
             '<span class="rosa">arranque-dual-grub/</span>    Windows + Ubuntu y recuperación de GRUB',
@@ -210,7 +211,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             '→ todas, paso a paso, en github.com/Maite-Willinski'
         ],
         'cat skills.conf': () => [
-            '[sistemas]  windows, linux, windows-server, active-directory, virtualbox',
+            '[sistemas]  windows, linux, windows-server, usuarios, systemd, virtualbox',
             '[redes]     tcp/ip, vlsm, dhcp, dns, vlan, stp, cisco-ios, wireshark',
             '[cloud]     aws-ec2, vpc, ssh, rdp, nginx, iis',
             '[soporte]   diagnóstico, formateo, clonación, atención al cliente'

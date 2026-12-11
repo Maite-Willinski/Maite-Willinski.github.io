@@ -75,6 +75,15 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 <p><sub>Cisco IOS ⋆ STP ⋆ VLSM ⋆ Packet Tracer</sub></p>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="proyectos/usuarios-servicios"><img src="proyectos/usuarios-servicios/img/portada.png" alt="Usuarios y servicios" width="50%"/></a>
+
+<h3><a href="proyectos/usuarios-servicios">❀ Usuarios y servicios</a></h3>
+<p>Usuarios, grupos y políticas de contraseñas en Windows Server y Ubuntu, y servicios con systemd y PowerShell en AWS.</p>
+<p><sub>PowerShell ⋆ useradd ⋆ systemd ⋆ AWS</sub></p>
+</td>
+</tr>
 </table>
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
