@@ -201,6 +201,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             'Me gusta entender por qué algo falla y dejarlo documentado.'
         ],
         'ls proyectos': () => [
+            '<span class="rosa">bd-seguridad-cimas/</span>    MySQL, claves ajenas y mysqldump',
             '<span class="rosa">usuarios-servicios/</span>    usuarios, políticas y systemd',
             '<span class="rosa">conmutacion-stp/</span>       switches Cisco y Spanning Tree',
             '<span class="rosa">redes-wireshark/</span>       subnetting y capturas ARP, DNS, HTTP',
@@ -214,6 +215,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             '[sistemas]  windows, linux, windows-server, usuarios, systemd, virtualbox',
             '[redes]     tcp/ip, vlsm, dhcp, dns, vlan, stp, cisco-ios, wireshark',
             '[cloud]     aws-ec2, vpc, ssh, rdp, nginx, iis',
+            '[datos]     mysql, sql, mysqldump',
             '[soporte]   diagnóstico, formateo, clonación, atención al cliente'
         ],
         'cat disponibilidad.txt': () => [
