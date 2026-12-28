@@ -201,6 +201,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             'Me gusta entender por qué algo falla y dejarlo documentado.'
         ],
         'ls proyectos': () => [
+            '<span class="rosa">scripts-sysadmin/</span>     bash, powershell y cron',
             '<span class="rosa">almacenamiento-raid-copias/</span> LVM, RAID, cuotas y copias',
             '<span class="rosa">bd-seguridad-cimas/</span>    MySQL, claves ajenas y mysqldump',
             '<span class="rosa">usuarios-servicios/</span>    usuarios, políticas y systemd',
@@ -213,7 +214,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             '→ todas, paso a paso, en github.com/Maite-Willinski'
         ],
         'cat skills.conf': () => [
-            '[sistemas]  windows, linux, windows-server, usuarios, systemd, lvm, raid, backups',
+            '[sistemas]  windows, linux, windows-server, usuarios, systemd, lvm, raid, backups, bash-scripts',
             '[redes]     tcp/ip, vlsm, dhcp, dns, vlan, stp, cisco-ios, wireshark',
             '[cloud]     aws-ec2, ebs, s3, vpc, ssh, rdp, nginx, iis',
             '[datos]     mysql, sql, mysqldump',

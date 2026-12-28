@@ -100,6 +100,15 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 <p><sub>LVM ⋆ mdadm ⋆ RAID ⋆ Windows Server Backup ⋆ AWS EBS · S3</sub></p>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="proyectos/scripts-sysadmin"><img src="proyectos/scripts-sysadmin/img/portada.png" alt="Scripts de administración" width="60%"/></a>
+
+<h3><a href="proyectos/scripts-sysadmin">❀ Scripts de administración</a></h3>
+<p>Bash y PowerShell para automatizar altas de usuarios desde un CSV, copias de seguridad con cron y la revisión de discos, RAID, cuotas y red.</p>
+<p><sub>Bash ⋆ PowerShell ⋆ cron ⋆ mdadm</sub></p>
+</td>
+</tr>
 </table>
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
