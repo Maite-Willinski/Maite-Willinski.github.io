@@ -162,18 +162,66 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     actualizar(); addEventListener('scroll', actualizar, { passive: true });
 })();
 
-/* ---------- 6. Filtros de proyectos ---------- */
+/* ---------- 6. Filtros de proyectos, contadores y "ver todas" ----------
+   Cada filtro muestra cuántas entradas tiene. Con "Todo" se ven las 5 más
+   recientes y el botón despliega el resto. */
 (function filtros() {
-    const botones = $$('.filtro'), proyectos = $$('.log__item');
-    botones.forEach(b => b.addEventListener('click', () => {
-        botones.forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', x === b); });
-        const f = b.dataset.filtro;
+    const botones = $$('.filtro'), proyectos = $$('.log__item'), verMas = $('#ver-mas');
+    const INICIALES = 5;
+    let filtro = 'todos', desplegado = false;
+    const encaja = (p, f) => f === 'todos' || p.dataset.cat.split(' ').includes(f);
+
+    botones.forEach(b => {
+        const n = proyectos.filter(p => encaja(p, b.dataset.filtro)).length;
+        b.insertAdjacentHTML('beforeend', ` <span class="filtro__num" aria-label="${n} entradas">${n}</span>`);
+    });
+
+    function pintar() {
+        let visibles = 0;
         proyectos.forEach(p => {
-            const ver = f === 'todos' || p.dataset.cat.split(' ').includes(f);
+            const ver = encaja(p, filtro);
             p.classList.toggle('oculto', !ver);
+            if (ver) visibles++;
+            p.classList.toggle('recogido', ver && filtro === 'todos' && !desplegado && visibles > INICIALES);
             if (ver) p.classList.add('visible');
         });
+        if (verMas) {
+            const total = proyectos.length;
+            verMas.hidden = filtro !== 'todos' || total <= INICIALES;
+            verMas.setAttribute('aria-expanded', desplegado);
+            verMas.innerHTML = desplegado
+                ? 'ver solo las más recientes <span aria-hidden="true">↓</span>'
+                : `ver las ${total} entradas <span aria-hidden="true">↓</span>`;
+        }
+    }
+
+    botones.forEach(b => b.addEventListener('click', () => {
+        botones.forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', x === b); });
+        filtro = b.dataset.filtro;
+        pintar();
     }));
+    if (verMas) verMas.addEventListener('click', () => {
+        desplegado = !desplegado;
+        pintar();
+        if (!desplegado) $('#aprendizaje').scrollIntoView({ behavior: menosMovimiento ? 'auto' : 'smooth' });
+    });
+    pintar();
+})();
+
+/* ---------- 7. Contadores y barra de lectura ---------- */
+(function extras() {
+    const total = $$('.log__item').length;
+    $$('[data-total="practicas"]').forEach(el => { el.dataset.contar = total; el.textContent = total; });
+
+    const barra = $('#lectura');
+    if (!barra) return;
+    const actualizar = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        barra.style.setProperty('--leido', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    };
+    actualizar();
+    addEventListener('scroll', actualizar, { passive: true });
+    addEventListener('resize', actualizar);
 })();
 
 /* ---------- 8. Terminal interactiva ---------- */

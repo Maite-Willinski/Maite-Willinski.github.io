@@ -31,6 +31,7 @@
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera" id="cabecera">
+        <div class="lectura" id="lectura" aria-hidden="true"></div>
         <div class="contenedor cabecera__dentro">
             <a class="logo" href="#inicio" aria-label="Inicio">maite<span>@</span>asir<span class="logo__cursor" aria-hidden="true">_</span></a>
             <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
@@ -86,7 +87,7 @@
                             <div><dt>Kernel</dt><dd>SMR (2022–2025)</dd></div>
                             <div><dt>Uptime</dt><dd>400 h de soporte</dd></div>
                             <div><dt>Shell</dt><dd>bash · PowerShell</dd></div>
-                            <div><dt>Packages</dt><dd>11 cosas aprendidas</dd></div>
+                            <div><dt>Packages</dt><dd><span data-contar="11" data-total="practicas">11</span> cosas aprendidas</dd></div>
                             <div><dt>Location</dt><dd>Écija, Sevilla</dd></div>
                             <div><dt>Status</dt><dd class="ficha__ok">disponible</dd></div>
                             <div class="ficha__colores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -95,6 +96,7 @@
                 </figure>
                 </div>
             </div>
+            <a class="bajar mono" href="#sobre-mi" aria-label="Bajar a Sobre mí"><span aria-hidden="true">↓</span> desliza</a>
         </section>
 
         <!-- ===== SOBRE MÍ + TERMINAL ===== -->
@@ -117,6 +119,11 @@
                             En ASIR estoy con Linux, Windows Server, AWS, Wireshark y switches Cisco. Cada práctica
                             la documento con lo que salió mal y cómo lo arreglé, porque es lo que de verdad se aprende.
                         </p>
+                        <ul class="cifras" aria-label="En cifras">
+                            <li><b>400 h</b><span>de soporte en taller</span></li>
+                            <li><b data-contar="11" data-total="practicas">11</b><span>prácticas documentadas</span></li>
+                            <li><b>160 h</b><span>de prácticas que busco</span></li>
+                        </ul>
                         <p class="sobre-mi__firma">Maite</p>
                     </div>
 
@@ -311,6 +318,7 @@
                     </li>
                 </ol>
                 </div>
+                <button class="ver-mas mono" id="ver-mas" type="button" hidden aria-expanded="false" aria-controls="lista-aprendizaje">ver todas las entradas <span aria-hidden="true">↓</span></button>
 
                 <a class="repo revelar" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io" target="_blank" rel="noopener">
                     <svg class="repo__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
@@ -320,7 +328,6 @@
             </div>
         </section>
 
-        <!-- ===== HABILIDADES ===== -->
         <!-- ===== HABILIDADES ===== -->
         <section class="seccion seccion--lila" id="habilidades">
             <div class="contenedor">
@@ -372,6 +379,7 @@
                     <h2 class="cabeza__titulo">De dónde <span class="marca">vengo</span></h2>
                 </header>
 
+                <div class="trayectoria">
                 <ol class="linea" id="linea">
                     <li class="hito revelar">
                         <span class="hito__commit mono">HEAD → main</span>
@@ -395,6 +403,22 @@
                         <p>Montaje y mantenimiento de equipos, redes locales, servicios de red (DNS, DHCP, FTP), seguridad y Packet Tracer: Wi-Fi con WPA2, VLAN y RADIUS, y VPN entre redes.</p>
                     </li>
                 </ol>
+
+                <aside class="conf revelar" aria-label="Disponibilidad">
+                    <div class="conf__barra" aria-hidden="true"><i></i><i></i><i></i><span>disponibilidad.conf</span></div>
+                    <dl class="conf__cuerpo mono">
+                        <p class="conf__comentario" aria-hidden="true"># lo que necesitas saber</p>
+                        <div><dt>busco</dt><dd>"prácticas FP Dual"</dd></div>
+                        <div><dt>horas</dt><dd>160</dd></div>
+                        <div><dt>desde</dt><dd>"feb/mar 2027"</dd></div>
+                        <div><dt>areas</dt><dd>"sistemas · redes · soporte"</dd></div>
+                        <div><dt>ubicacion</dt><dd>"Écija, Sevilla"</dd></div>
+                        <div><dt>ingles</dt><dd>"A2, mejorando"</dd></div>
+                        <div><dt>estado</dt><dd class="conf__ok">disponible</dd></div>
+                    </dl>
+                    <a class="conf__enlace" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
+                </aside>
+                </div>
             </div>
         </section>
 
@@ -420,6 +444,18 @@
 
     <footer class="pie">
         <div class="contenedor pie__dentro">
+            <div class="pie__marca">
+                <a class="logo" href="#inicio">maite<span>@</span>asir</a>
+                <p>Sistemas, redes y soporte técnico · Écija, Sevilla</p>
+            </div>
+            <ul class="pie__enlaces">
+                <li><a href="mailto:maitewillinskigonzalez@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/Maite-Willinski" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a class="pie__arriba" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></li>
+            </ul>
+        </div>
+        <div class="contenedor pie__final">
             <p>Maite Willinski · 2026</p>
             <p class="mono">HTML, CSS y JavaScript sin librerías · <a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io">ver el código</a></p>
         </div>
