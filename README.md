@@ -91,6 +91,15 @@ propio README paso a paso, con capturas reales, los problemas que me encontré y
 <p><sub>MySQL ⋆ SQL ⋆ mysqldump ⋆ Workbench</sub></p>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top" align="center">
+<a href="proyectos/almacenamiento-raid-copias"><img src="proyectos/almacenamiento-raid-copias/img/portada.png" alt="Almacenamiento, RAID y copias" width="60%"/></a>
+
+<h3><a href="proyectos/almacenamiento-raid-copias">❀ Almacenamiento, RAID y copias</a></h3>
+<p>Particiones y fstab, LVM, cuotas por usuario, RAID 0, 1 y 5 (también con mdadm en AWS) y copias de seguridad restauradas en Windows Server y S3.</p>
+<p><sub>LVM ⋆ mdadm ⋆ RAID ⋆ Windows Server Backup ⋆ AWS EBS · S3</sub></p>
+</td>
+</tr>
 </table>
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
