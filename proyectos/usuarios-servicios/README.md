@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:F6D3E3,50:E4D8F7,100:C9B6EC&text=Usuarios%20y%20servicios&fontColor=3B2470&fontSize=42&fontAlignY=38&desc=Windows%20Server%20%C2%B7%20PowerShell%20%C2%B7%20Linux%20%C2%B7%20systemd%20%C2%B7%20AWS&descSize=16&descAlignY=58&animation=fadeIn" width="100%"/>
+<img src="img/portada.png" alt="Portada del proyecto: Usuarios y servicios" width="100%"/>
 
 <img src="https://img.shields.io/badge/M%C3%B3dulo-Implantaci%C3%B3n%20de%20Sistemas%20Operativos-B9A3E3?style=for-the-badge&labelColor=F1ECFA" alt="Módulo: Implantación de Sistemas Operativos"/>
 <img src="https://img.shields.io/badge/ASIR-1.%C2%BA%20curso-E7A3C3?style=for-the-badge&labelColor=F1ECFA" alt="ASIR: 1.º curso"/>

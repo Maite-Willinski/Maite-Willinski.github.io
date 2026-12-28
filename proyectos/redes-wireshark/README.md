@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:F6D3E3,50:E4D8F7,100:C9B6EC&text=Redes%20y%20Wireshark&fontColor=3B2470&fontSize=42&fontAlignY=38&desc=Direccionamiento%20IP%20%C2%B7%20Subnetting%20%C2%B7%20ARP%20%C2%B7%20DNS%20%C2%B7%20HTTP&descSize=16&descAlignY=58&animation=fadeIn" width="100%"/>
+<img src="img/portada.png" alt="Portada del proyecto: Redes y Wireshark" width="100%"/>
 
 <img src="https://img.shields.io/badge/M%C3%B3dulo-Planificaci%C3%B3n%20y%20Administraci%C3%B3n%20de%20Redes-B9A3E3?style=for-the-badge&labelColor=F1ECFA" alt="Módulo: Planificación y Administración de Redes"/>
 <img src="https://img.shields.io/badge/ASIR-1.%C2%BA%20curso-E7A3C3?style=for-the-badge&labelColor=F1ECFA" alt="ASIR: 1.º curso"/>
