@@ -198,6 +198,11 @@ img { max-width: 100%; display: block; }
 .log__contenido h3 { font-size: 1.28rem; }
 .log__contenido > p:not(.log__meta) { font-size: .96rem; margin-bottom: .9rem; }
 .log__contenido .pildoras { margin-bottom: .9rem; }
+.log__contenido.con-portada { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; column-gap: 1.5rem; align-items: start; }
+.con-portada > :not(.log__portada) { grid-column: 1; }
+.log__portada { grid-column: 2; grid-row: 1 / span 6; display: block; border: var(--linea); border-radius: 10px; overflow: hidden; box-shadow: 3px 3px 0 var(--ciruela); transition: transform .25s var(--suave); }
+.log__portada img { display: block; width: 100%; height: auto; }
+.log__item:hover .log__portada { transform: rotate(-1.5deg); }
 .log__enlace { font-weight: 600; font-size: .9rem; text-decoration: underline; text-decoration-color: var(--lavanda); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .log__enlace:hover { color: var(--frambuesa); text-decoration-color: var(--rosa); }
 .etiqueta-cat { font: 500 .72rem var(--f-mono); padding: .12rem .5rem; border-radius: 5px; background: var(--niebla); color: var(--violeta); border: 1px solid var(--lavanda); }
@@ -281,6 +286,8 @@ img { max-width: 100%; display: block; }
     .log__item::before { left: calc(.55rem - 6px); top: .35rem; }
     .log__fecha { text-align: left; padding-top: 0; }
     .log__contenido { margin-left: 0; }
+    .log__contenido.con-portada { display: block; }
+    .log__portada { margin-bottom: 1rem; }
     .nota--log { left: auto; right: 0; }
     .hito__commit { float: none; display: inline-block; margin-bottom: .6rem; }
     .linea { padding-left: 2rem; }
