@@ -238,6 +238,18 @@ img { max-width: 100%; display: block; }
 .repo__flecha { margin-left: auto; font-size: 1.4rem; transition: transform .2s; }
 .repo:hover .repo__flecha { transform: translate(3px, -3px); }
 
+/* Chuletas de comandos */
+.chuletas { margin-top: 3.5rem; }
+.chuletas__titulo { font-size: 1.7rem; }
+.chuletas__texto { color: var(--gris); max-width: 40rem; }
+.chuletas__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .9rem; list-style: none; margin: 1.4rem 0 0; padding: 0; }
+.chuletas__lista a { position: relative; display: block; height: 100%; padding: 1rem 2.4rem 1rem 1.1rem; border-radius: 12px; background: #fff; border: var(--linea); box-shadow: 4px 4px 0 var(--lavanda); text-decoration: none; transition: transform .2s var(--suave), box-shadow .2s var(--suave), background .2s; }
+.chuletas__lista a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--violeta); background: var(--papel); }
+.chuletas__nombre { display: block; font-weight: 600; font-size: .95rem; color: var(--ciruela); margin-bottom: .35rem; }
+.chuletas__lista code { display: block; font: .74rem/1.5 var(--f-mono); color: var(--frambuesa); }
+.chuletas__flecha { position: absolute; top: .9rem; right: 1rem; color: var(--violeta); transition: transform .2s; }
+.chuletas__lista a:hover .chuletas__flecha { transform: translate(2px, -2px); }
+
 .pildoras { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 1.1rem; padding: 0; }
 .pildoras li { font-size: .8rem; font-weight: 500; color: var(--ciruela); padding: .2rem .65rem; border-radius: 6px; background: var(--niebla); transition: background .2s; }
 .pildoras li:hover { background: var(--lavanda); }
@@ -371,4 +383,54 @@ img { max-width: 100%; display: block; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .revelar { opacity: 1; transform: none; }
     .linea::after { transform: scaleY(1); }
+}
+
+/* ---------- Impresión (o guardar como PDF) ----------
+   Una versión limpia: sin fondo, sin animaciones ni elementos interactivos,
+   con todas las prácticas visibles. */
+@media print {
+    @page { margin: 1.4cm; }
+    body { background: #fff; font-size: 10.5pt; color: #000; }
+    .cabecera, .red, .bajar, .nota, .botones, .terminal, .filtros, .ver-mas, .log__portada,
+    .repo, .chuletas__flecha, .contacto__botones, .copiar span, .pie__enlaces, .pie__final, .saltar,
+    .ficha__datos, .conf, .sobre-mi__firma, .estado { display: none !important; }
+    .revelar, .js .revelar { opacity: 1 !important; transform: none !important; }
+    .log__item.recogido, .log__item.oculto { display: grid !important; }
+    .inicio { min-height: 0; padding: 0 0 1rem; }
+    .inicio__dentro { grid-template-columns: 1fr 9rem; gap: 2rem; }
+    .ficha-envoltura { align-self: start; }
+    .ficha { border: 0 !important; }
+    .ficha__cuerpo { display: block; padding: 0; }
+    .ficha__foto { width: 9rem; border: 1px solid #999; }
+    .inicio__nombre { font-size: 34pt; margin: .6rem 0; }
+    .seccion { padding: 1.2rem 0; border: 0; background: none; }
+    .cabeza { margin-bottom: 1rem; break-after: avoid; }
+    #aprendizaje { break-before: page; }
+    .cabeza__titulo { font-size: 20pt; }
+    .ficha, .conf { transform: none !important; background: #fff; box-shadow: none; border: 1px solid #999; }
+    .ficha__barra, .conf__barra, .ficha__colores, .conf__enlace { display: none !important; }
+    .ficha__datos, .conf__cuerpo { color: #000; }
+    .ficha__datos dt, .conf__cuerpo dt { color: #555; }
+    .conf__cuerpo dd { color: #000; }
+    .log__contenido, .hab, .hito, .cifras li, .chuletas__lista a, .contacto__tarjeta { box-shadow: none !important; transform: none !important; background: #fff; border: 1px solid #bbb; }
+    .log__contenido.con-portada { display: block; }
+    .log__item, .hab, .hito, .chuletas__lista li, .cifras li { break-inside: avoid; }
+    .log__item { padding-bottom: .5rem; grid-template-columns: 4.6rem 1fr; gap: .8rem; }
+    .log::before { left: 5.4rem; }
+    .log__item::before { left: calc(5.4rem - 6px); top: 1rem; }
+    .log__fecha { padding-top: .8rem; }
+    .log__contenido { padding: .8rem 1rem; margin-left: .8rem; }
+    .log__contenido > p:not(.log__meta), .log__contenido .pildoras { margin-bottom: .5rem; }
+    .sobre-mi { grid-template-columns: 1fr; }
+    .chuletas { break-inside: avoid; margin-top: 1.2rem; }
+    .chuletas__lista { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+    .chuletas__lista a { padding: .6rem .8rem; }
+    .hab { padding: 1rem; }
+    .hito { padding: .9rem 1.1rem; margin-bottom: .8rem; }
+    .habilidades, .trayectoria { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .trayectoria { grid-template-columns: 1fr; }
+    .contacto__tarjeta { padding: 1rem; }
+    .copiar { border: 0; background: none; font-size: 11pt; margin-top: .4rem; }
+    a { color: inherit; text-decoration: none; }
+    .log__enlace::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 8pt; color: #555; word-break: break-all; }
 }
