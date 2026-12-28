@@ -97,6 +97,21 @@ Internet y DNS), para saber en qué punto falla la conexión.
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 
+## ✿ Comandos de cada práctica
+
+Además de estos scripts, cada práctica del portafolio tiene los comandos que usé en ella:
+
+| Práctica | Qué hay |
+| --- | --- |
+| [Redes y Wireshark](../redes-wireshark/comandos.md) | arp, ipconfig, netstat y filtros de Wireshark |
+| [Switches y Spanning Tree](../conmutacion-stp/comandos.md) | Cisco IOS y configuración del switch |
+| [Arranque dual y GRUB](../arranque-dual-grub/comandos.md) | VBoxManage, lsblk, chroot y grub-install |
+| [Servidores y VPC en AWS](../servidores-web-aws/comandos.md) | ssh, icacls y datos de usuario de EC2 |
+| [Red en Windows y Ubuntu](../redes-windows-ubuntu/comandos.md) | PowerShell, netplan, ip, ss y hosts |
+| [Usuarios, grupos y servicios](../usuarios-servicios/comandos.md) | useradd, usermod, chage, LocalUser y systemctl |
+| [Almacenamiento, RAID y copias](../almacenamiento-raid-copias/comandos.md) | fstab, LVM, cuotas, EBS y mdadm |
+| [Base de datos en MySQL](../bd-seguridad-cimas/sql/creaSeguridadCimas.sql) | script SQL de creación de la base de datos |
+
 ## ❀ Problemas que tienen en cuenta los scripts
 - **CSV guardado desde Excel:** en Windows cada línea termina en `\r\n`, y ese `\r` se quedaría
   pegado a la fecha de caducidad y `useradd` la rechazaría. El script lo quita antes de usarla.

@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** Las IP públicas y las direcciones MAC de las capturas se han sustituido por valores de ejemplo (rangos reservados para documentación, como 198.51.100.0/24 y 203.0.113.0/24). Aparecen marcados en lavanda.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

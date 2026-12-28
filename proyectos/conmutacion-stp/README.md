@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** El rango original de la práctica se ha sustituido por uno ficticio, 10.50.0.0/22, con la misma estructura. Las MAC son las que genera Packet Tracer, que son simuladas.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** Los usuarios de la práctica son ficticios. No se muestran contraseñas, y las IP que aparecen (172.31.x.x) son privadas de AWS.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

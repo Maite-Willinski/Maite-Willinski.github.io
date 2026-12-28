@@ -1,0 +1,4 @@
+# Líneas añadidas a /etc/fstab para montar las dos particiones al arrancar
+# <sistema de archivos>                     <punto de montaje>     <tipo> <opciones> <dump> <pass>
+UUID=bfa54447-b7e3-4c56-9458-f0b80357008c   /mnt/disco2particion1  ext4   defaults   0      2
+UUID=bd93f24e-cf1f-4414-856c-bcbaa383dd11   /mnt/disco2particion2  ext4   defaults   0      2

@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** Todos los datos son ficticios: DNI de prueba (11111111A…), teléfonos inventados y expediciones de ejemplo.
 
+> **Scripts SQL ✦** El script de creación y la copia de los datos están en [sql/creaSeguridadCimas.sql](sql/creaSeguridadCimas.sql) y [sql/exportDatosCimas.sql](sql/exportDatosCimas.sql).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

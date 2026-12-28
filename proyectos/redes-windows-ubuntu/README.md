@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** Las IP públicas de servidores externos se han sustituido por valores de ejemplo (rangos de documentación). Las IP 192.168.1.x son de mi red doméstica privada y no son sensibles.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

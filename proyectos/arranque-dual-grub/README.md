@@ -10,6 +10,9 @@
 
 </div>
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
+
 <br>
 
 <table align="center"><tr><td align="center">

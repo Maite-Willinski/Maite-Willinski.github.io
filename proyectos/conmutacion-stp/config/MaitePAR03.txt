@@ -1,0 +1,14 @@
+! Configuración del switch MaitePAR03 (Packet Tracer)
+! Red de la práctica: 10.50.0.0/22 (ficticia)
+hostname MaitePAR03
+interface vlan 1
+ ip address 10.50.0.130 255.255.255.192
+ no shutdown
+ip default-gateway 10.50.0.129
+interface range fastEthernet 0/2 - 7
+ description Puertos para conectar servidores
+ speed 100
+ duplex full
+ no mdix auto
+ spanning-tree portfast
+copy running-config startup-config

@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** Las IP públicas de las instancias y la huella de la clave SSH se han sustituido por valores de ejemplo. Las IP 10.0.x.x son privadas de la VPC y no son sensibles. Las instancias de AWS Academy son temporales y ya no existen.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 

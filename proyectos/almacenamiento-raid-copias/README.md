@@ -21,6 +21,8 @@
 > [!NOTE]
 > **Privacidad ♡** No se muestran el ID de la cuenta de AWS ni los identificadores de propietario de los volúmenes. Las IP 172.31.x.x son privadas de AWS.
 
+> **Comandos ✦** Todos los comandos y ficheros de configuración de esta práctica están en [comandos.md](comandos.md).
+
 
 <p align="center">˚ ༘ ♡ ⋆｡˚ ❀ ˚｡⋆ ♡ ༘ ˚</p>
 
