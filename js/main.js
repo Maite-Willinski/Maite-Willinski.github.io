@@ -240,8 +240,10 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
             '  <span class="blanco">cat disponibilidad.txt</span>  cuándo puedo empezar',
             '  <span class="blanco">contacto</span>             cómo hablar conmigo',
             '  <span class="blanco">ping maite</span>           ¿sigo ahí?',
+            '  <span class="blanco">tema</span>                 modo día / noche',
             '  <span class="blanco">clear</span>                limpiar la pantalla'
         ],
+        tema: () => { tema.alternar(); return [document.documentElement.dataset.tema === 'noche' ? 'modo noche activado ☾' : 'modo día activado ☀']; },
         whoami: () => ['maite willinski · técnica SMR · estudiante de 1.º de ASIR (FP Dual)'],
         'cat sobre-mi.txt': () => [
             'Vengo de SMR, con 400 h de prácticas en soporte informático.',
@@ -330,4 +332,128 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const b = $('#boton-cv');
     if (!b || location.protocol === 'file:') return;
     fetch(b.getAttribute('href'), { method: 'HEAD' }).then(r => { if (!r.ok) b.hidden = true; }).catch(() => {});
+})();
+
+/* ---------- 11. Aviso flotante ---------- */
+function avisar(texto) {
+    const a = $('#aviso');
+    if (!a) return;
+    a.textContent = texto;
+    a.classList.add('visible');
+    clearTimeout(avisar.t);
+    avisar.t = setTimeout(() => a.classList.remove('visible'), 2200);
+}
+
+/* ---------- 12. Modo noche ----------
+   Se guarda la elección; por defecto la web se ve en claro. */
+const tema = (function () {
+    const raiz = document.documentElement, boton = $('#cambiar-tema'), meta = $('meta[name="theme-color"]');
+    function aplicar(noche, guardar) {
+        if (noche) raiz.dataset.tema = 'noche'; else delete raiz.dataset.tema;
+        if (boton) {
+            boton.setAttribute('aria-pressed', noche);
+            boton.setAttribute('aria-label', noche ? 'Activar modo día' : 'Activar modo noche');
+        }
+        if (meta) meta.content = noche ? '#15121D' : '#F1ECFA';
+        if (guardar) { try { localStorage.setItem('tema', noche ? 'noche' : 'dia'); } catch (e) {} }
+    }
+    const esNoche = () => raiz.dataset.tema === 'noche';
+    aplicar(esNoche(), false);
+    const alternar = () => { aplicar(!esNoche(), true); avisar(esNoche() ? 'modo noche ☾' : 'modo día ☀'); };
+    if (boton) boton.addEventListener('click', alternar);
+    return { alternar };
+})();
+
+/* ---------- 13. Paleta de búsqueda (Ctrl + K o /) ---------- */
+(function paleta() {
+    const dlg = $('#paleta'), input = $('#paleta-texto'), lista = $('#paleta-lista'), abrir = $('#abrir-paleta');
+    if (!dlg || typeof dlg.showModal !== 'function') { if (abrir) abrir.hidden = true; return; }
+
+    const ir = id => () => $(id).scrollIntoView({ behavior: menosMovimiento ? 'auto' : 'smooth' });
+    const abrirEnlace = url => () => window.open(url, '_blank', 'noopener');
+    const opciones = [
+        ...[['#inicio', 'Inicio', 'Presentación y ficha'], ['#sobre-mi', 'Sobre mí', 'Quién soy y la terminal'],
+            ['#aprendizaje', 'Lo que voy aprendiendo', 'Todas las prácticas'], ['#habilidades', 'Habilidades', 'Con qué trabajo'],
+            ['#trayectoria', 'Trayectoria', 'Formación y experiencia'], ['#contacto', 'Contacto', 'Escríbeme']]
+            .map(([id, t, d]) => ({ grupo: 'Secciones', icono: '#', titulo: t, detalle: d, accion: ir(id) })),
+        ...$$('.log__item').map(li => ({
+            grupo: 'Prácticas', icono: '›', titulo: $('h3', li).textContent.trim(),
+            detalle: $$('.pildoras li', li).map(x => x.textContent).join(' · '),
+            accion: abrirEnlace($('.log__enlace', li).href)
+        })),
+        { grupo: 'Acciones', icono: '@', titulo: 'Copiar mi email', detalle: 'maitewillinskigonzalez@gmail.com',
+          accion: async () => { try { await navigator.clipboard.writeText('maitewillinskigonzalez@gmail.com'); avisar('email copiado ♡'); } catch (e) { location.href = 'mailto:maitewillinskigonzalez@gmail.com'; } } },
+        { grupo: 'Acciones', icono: '☾', titulo: 'Cambiar modo día / noche', detalle: 'Se recuerda para la próxima visita', accion: tema.alternar },
+        { grupo: 'Acciones', icono: 'in', titulo: 'Abrir LinkedIn', detalle: 'linkedin.com/in/maite-willinski-gonzález', accion: abrirEnlace('https://www.linkedin.com/in/maite-willinski-gonz%C3%A1lez-b05706268/') },
+        { grupo: 'Acciones', icono: 'gh', titulo: 'Abrir GitHub', detalle: 'github.com/Maite-Willinski', accion: abrirEnlace('https://github.com/Maite-Willinski') }
+    ];
+    const cv = $('#boton-cv');
+    if (cv) opciones.push({ grupo: 'Acciones', icono: '↓', titulo: 'Descargar CV', detalle: 'PDF', accion: () => cv.click(), cv: true });
+
+    // Busca sin tener en cuenta tildes ni mayúsculas
+    const normal = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let visibles = [], sel = 0;
+
+    function pintar() {
+        const q = normal(input.value.trim());
+        visibles = opciones.filter(o => !(o.cv && cv.hidden) && (!q || normal(o.titulo + ' ' + o.detalle + ' ' + o.grupo).includes(q)));
+        sel = Math.min(sel, Math.max(visibles.length - 1, 0));
+        lista.innerHTML = '';
+        if (!visibles.length) { lista.innerHTML = '<li class="paleta__vacio">Nada por aquí. Prueba con "redes", "aws" o "email".</li>'; input.removeAttribute('aria-activedescendant'); return; }
+        let grupo = '';
+        visibles.forEach((o, i) => {
+            if (o.grupo !== grupo) { grupo = o.grupo; lista.insertAdjacentHTML('beforeend', `<li class="paleta__grupo" role="presentation">${grupo}</li>`); }
+            const li = document.createElement('li');
+            li.className = 'paleta__opcion'; li.id = 'op-' + i; li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', i === sel);
+            li.innerHTML = `<span class="paleta__icono" aria-hidden="true"></span><span class="paleta__texto"><span class="paleta__titulo"></span><span class="paleta__detalle"></span></span>`;
+            $('.paleta__icono', li).textContent = o.icono;
+            $('.paleta__titulo', li).textContent = o.titulo;
+            $('.paleta__detalle', li).textContent = o.detalle;
+            li.addEventListener('mousemove', () => { if (sel !== i) { sel = i; marcar(); } });
+            li.addEventListener('click', () => elegir(i));
+            lista.appendChild(li);
+        });
+        marcar();
+    }
+    function marcar() {
+        $$('.paleta__opcion', lista).forEach(li => li.setAttribute('aria-selected', li.id === 'op-' + sel));
+        const actual = $('#op-' + sel);
+        if (actual) { input.setAttribute('aria-activedescendant', actual.id); actual.scrollIntoView({ block: 'nearest' }); }
+    }
+    function elegir(i) { const o = visibles[i]; if (!o) return; dlg.close(); o.accion(); }
+    function mostrar() { if (dlg.open) return; input.value = ''; sel = 0; pintar(); dlg.showModal(); input.focus(); }
+
+    input.addEventListener('input', () => { sel = 0; pintar(); });
+    input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % visibles.length; marcar(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + visibles.length) % visibles.length; marcar(); }
+        if (e.key === 'Enter') { e.preventDefault(); elegir(sel); }
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // clic fuera
+    if (abrir) abrir.addEventListener('click', mostrar);
+    addEventListener('keydown', e => {
+        const escribiendo = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : mostrar(); }
+        else if (e.key === '/' && !escribiendo && !dlg.open) { e.preventDefault(); mostrar(); }
+    });
+    // En Mac se muestra ⌘ en vez de Ctrl
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) $$('kbd').forEach(k => { k.textContent = k.textContent.replace('Ctrl', '⌘'); });
+})();
+
+/* ---------- 14. Relieve de la ficha al mover el ratón ---------- */
+(function relieve() {
+    const env = $('.ficha-envoltura');
+    if (!env || menosMovimiento || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    env.addEventListener('pointermove', e => {
+        const r = env.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        env.classList.add('con-relieve');
+        env.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        env.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+    });
+    env.addEventListener('pointerleave', () => {
+        env.style.setProperty('--ry', '0deg'); env.style.setProperty('--rx', '0deg');
+        setTimeout(() => env.classList.remove('con-relieve'), 150);
+    });
 })();
