@@ -23,7 +23,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237A4FC0'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%23F1ECFA'%3Em%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script>
         // Aplica el tema guardado antes de pintar la página (evita el parpadeo)
@@ -145,7 +145,7 @@
                     <div class="ficha__cuerpo">
                         <picture>
                             <source srcset="img/foto.webp" type="image/webp">
-                            <img class="ficha__foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="600" height="600">
+                            <img class="ficha__foto" src="img/foto.jpg" alt="Foto de Maite Willinski" width="400" height="400" fetchpriority="high">
                         </picture>
                         <dl class="ficha__datos mono">
                             <div class="ficha__usuario"><b>maite</b>@<b>asir</b></div>
@@ -262,7 +262,7 @@
                             <h3>Scripts de administración</h3>
                             <p>Scripts en Bash y PowerShell para automatizar lo que hacía a mano en las prácticas: altas de usuarios desde un CSV, copias de seguridad programadas con cron y revisión de discos, RAID, cuotas y red.</p>
                             <ul class="pildoras"><li>Bash</li><li>PowerShell</li><li>cron</li><li>mdadm</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/scripts-sysadmin" target="_blank" rel="noopener">Ver los scripts en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/scripts-sysadmin" aria-label="Ver en GitHub: Scripts de administración (se abre en otra pestaña)" target="_blank" rel="noopener">Ver los scripts en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
                     <li class="log__item revelar" data-cat="sistemas cloud">
@@ -273,7 +273,7 @@
                             <h3>Almacenamiento, RAID y copias de seguridad</h3>
                             <p>LVM, cuotas por usuario, RAID 0, 1 y 5 en Windows y en Linux con mdadm (también sobre discos EBS en AWS), y copias en Windows Server Backup y en S3 con versiones que después restauré.</p>
                             <ul class="pildoras"><li>LVM</li><li>mdadm · RAID</li><li>Cuotas</li><li>Windows Server Backup</li><li>AWS EBS · S3</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/almacenamiento-raid-copias" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/almacenamiento-raid-copias" aria-label="Ver en GitHub: Almacenamiento, RAID y copias de seguridad (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
                     <li class="log__item revelar" data-cat="datos">
@@ -284,7 +284,7 @@
                             <h3>Base de datos en MySQL con copia de seguridad</h3>
                             <p>Pasar un modelo entidad-relación a tablas con claves ajenas, CHECK y ENUM, decidir qué pasa al borrar (CASCADE, RESTRICT, SET NULL) y hacer la copia de los datos con mysqldump.</p>
                             <ul class="pildoras"><li>MySQL</li><li>SQL</li><li>mysqldump</li><li>Workbench</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/bd-seguridad-cimas" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/bd-seguridad-cimas" aria-label="Ver en GitHub: Base de datos en MySQL con copia de seguridad (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -296,7 +296,7 @@
                             <h3>Usuarios, grupos y servicios</h3>
                             <p>Gestionar cuentas y grupos en Windows Server (interfaz, CMD y PowerShell) y en Linux, aplicar políticas de contraseñas y bloqueo, y controlar servicios con systemd y PowerShell.</p>
                             <ul class="pildoras"><li>PowerShell</li><li>useradd · chage</li><li>secpol</li><li>systemd</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/usuarios-servicios" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/usuarios-servicios" aria-label="Ver en GitHub: Usuarios, grupos y servicios (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -308,7 +308,7 @@
                             <h3>Switches Cisco y Spanning Tree</h3>
                             <p>Configurar un switch Cisco por consola, PortFast, cómo STP elige el root y bloquea un puerto, VLSM y dominios de colisión y difusión.</p>
                             <ul class="pildoras"><li>Cisco IOS</li><li>STP</li><li>PortFast</li><li>VLSM</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/conmutacion-stp" aria-label="Ver en GitHub: Switches Cisco y Spanning Tree (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -320,7 +320,7 @@
                             <h3>VPC con red privada y bastión en AWS</h3>
                             <p>Separar una red en subred pública y privada, y entrar en la privada por SSH a través de un servidor bastión.</p>
                             <ul class="pildoras"><li>AWS VPC</li><li>Subredes</li><li>SSH</li><li>icacls</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" aria-label="Ver en GitHub: VPC con red privada y bastión en AWS (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -332,7 +332,7 @@
                             <h3>Red en Windows y Ubuntu desde la terminal</h3>
                             <p>IP estática con PowerShell y netplan, regla de firewall para ICMP, puertos con ss y netstat, y resolución con el archivo hosts.</p>
                             <ul class="pildoras"><li>PowerShell</li><li>netplan</li><li>Firewall</li><li>DNS</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-windows-ubuntu" aria-label="Ver en GitHub: Red en Windows y Ubuntu desde la terminal (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -344,7 +344,7 @@
                             <h3>Servidores web en AWS EC2</h3>
                             <p>Lanzar instancias de Ubuntu y Windows Server, conectarme por SSH con clave y por RDP, y publicar webs con nginx e IIS.</p>
                             <ul class="pildoras"><li>AWS EC2</li><li>nginx</li><li>IIS</li><li>RDP</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/servidores-web-aws" aria-label="Ver en GitHub: Servidores web en AWS EC2 (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -356,7 +356,7 @@
                             <h3>Arranque dual y recuperación de GRUB</h3>
                             <p>Instalar Windows 11 y Ubuntu con UEFI y Secure Boot, y recuperar el arranque con chroot, grub-install y bcdboot.</p>
                             <ul class="pildoras"><li>UEFI</li><li>GRUB</li><li>chroot</li><li>VirtualBox</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/arranque-dual-grub" aria-label="Ver en GitHub: Arranque dual y recuperación de GRUB (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -368,7 +368,7 @@
                             <h3>Subnetting y análisis de tráfico</h3>
                             <p>Calcular subredes y cuellos de botella, y leer capturas de Wireshark capa a capa: ARP, DNS y HTTP.</p>
                             <ul class="pildoras"><li>Wireshark</li><li>Subnetting</li><li>ARP</li><li>DNS</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/redes-wireshark" aria-label="Ver en GitHub: Subnetting y análisis de tráfico (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
 
@@ -380,7 +380,7 @@
                             <h3>Diagnóstico de hardware</h3>
                             <p>Revisar la UEFI, la salud del SSD con S.M.A.R.T., pasar un test de RAM y plantear el diagnóstico de averías de arranque.</p>
                             <ul class="pildoras"><li>S.M.A.R.T.</li><li>MemTest64</li><li>UEFI</li></ul>
-                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="log__enlace" href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/tree/main/proyectos/diagnostico-hardware" aria-label="Ver en GitHub: Diagnóstico de hardware (se abre en otra pestaña)" target="_blank" rel="noopener">Ver la práctica en GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
                 </ol>
@@ -398,14 +398,14 @@
                     <h3 class="chuletas__titulo">Chuletas de comandos</h3>
                     <p class="chuletas__texto">Los comandos que usé en cada práctica, copiados de mis capturas y comentados. Los tengo a mano para no buscarlos dos veces.</p>
                     <ul class="chuletas__lista">
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/usuarios-servicios/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Usuarios y servicios</span><code>useradd · chage · systemctl</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/almacenamiento-raid-copias/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Almacenamiento y RAID</span><code>fstab · lvdisplay · mdadm</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/arranque-dual-grub/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Recuperar GRUB</span><code>mount --bind · chroot · grub-install</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/redes-windows-ubuntu/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Red en Windows y Ubuntu</span><code>Get-NetIPConfiguration · netplan · ss</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/servidores-web-aws/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">SSH en AWS</span><code>ssh -i · icacls · user-data</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/conmutacion-stp/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Switch Cisco</span><code>interface range · show mac-address-table</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/redes-wireshark/comandos.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Redes y Wireshark</span><code>arp -a · netstat -ano · filtros</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
-                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/scripts-sysadmin/README.md" target="_blank" rel="noopener"><span class="chuletas__nombre">Scripts de administración</span><code>Bash · PowerShell · cron</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/usuarios-servicios/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Usuarios y servicios (se abre en otra pestaña)"><span class="chuletas__nombre">Usuarios y servicios</span><code>useradd · chage · systemctl</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/almacenamiento-raid-copias/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Almacenamiento y RAID (se abre en otra pestaña)"><span class="chuletas__nombre">Almacenamiento y RAID</span><code>fstab · lvdisplay · mdadm</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/arranque-dual-grub/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Recuperar GRUB (se abre en otra pestaña)"><span class="chuletas__nombre">Recuperar GRUB</span><code>mount --bind · chroot · grub-install</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/redes-windows-ubuntu/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Red en Windows y Ubuntu (se abre en otra pestaña)"><span class="chuletas__nombre">Red en Windows y Ubuntu</span><code>Get-NetIPConfiguration · netplan · ss</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/servidores-web-aws/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: SSH en AWS (se abre en otra pestaña)"><span class="chuletas__nombre">SSH en AWS</span><code>ssh -i · icacls · user-data</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/conmutacion-stp/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Switch Cisco (se abre en otra pestaña)"><span class="chuletas__nombre">Switch Cisco</span><code>interface range · show mac-address-table</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/redes-wireshark/comandos.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Redes y Wireshark (se abre en otra pestaña)"><span class="chuletas__nombre">Redes y Wireshark</span><code>arp -a · netstat -ano · filtros</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/Maite-Willinski/Maite-Willinski.github.io/blob/main/proyectos/scripts-sysadmin/README.md" target="_blank" rel="noopener" aria-label="Chuleta de comandos: Scripts de administración (se abre en otra pestaña)"><span class="chuletas__nombre">Scripts de administración</span><code>Bash · PowerShell · cron</code><span class="chuletas__flecha" aria-hidden="true">↗</span></a></li>
                     </ul>
                 </div>
             </div>
